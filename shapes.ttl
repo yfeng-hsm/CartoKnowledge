@@ -1,0 +1,70 @@
+@prefix ex: <http://example.org/carto#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ex:MapEncodingShape
+    a sh:NodeShape ;
+    sh:targetClass ex:MapEncoding ;
+
+    # Check geometry type
+    sh:property [
+        sh:path ex:geometry ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (ex:Point ex:Line ex:Area) ;
+    ] ;
+
+    # Check visual variable
+    sh:property [
+        sh:path ex:visualVariable ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            ex:Size
+            ex:Value
+            ex:Texture
+            ex:ColourHue
+            ex:Orientation
+            ex:Shape
+        ) ;
+    ] ;
+
+    # Check data level
+    sh:property [
+        sh:path ex:dataLevel ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:in (
+            ex:Nominal
+            ex:Ordinal
+            ex:Quantitative
+            ex:Cyclic
+        ) ;
+    ] ;
+
+    # Generic compatibility validation
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+
+        sh:message
+            "The encoding is not in the allowed compatibility set." ;
+
+        sh:select """
+            PREFIX ex: <http://example.org/carto#>
+
+            SELECT $this
+            WHERE {
+                $this
+                    ex:geometry ?g ;
+                    ex:visualVariable ?v ;
+                    ex:dataLevel ?d .
+
+                FILTER NOT EXISTS {
+                    ?knowledge
+                        a ex:Compatibility ;
+                        ex:geometry ?g ;
+                        ex:visualVariable ?v ;
+                        ex:dataLevel ?d .
+                }
+            }
+        """ ;
+    ] .

@@ -1,0 +1,164 @@
+@prefix ex: <http://example.org/carto#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# =========================
+# Classes
+# =========================
+
+ex:GeometryType a rdfs:Class .
+ex:VisualVariable a rdfs:Class .
+ex:DataLevel a rdfs:Class .
+ex:Compatibility a rdfs:Class .
+ex:MapEncoding a rdfs:Class .
+
+# =========================
+# Geometry types
+# =========================
+
+ex:Point a ex:GeometryType .
+ex:Line a ex:GeometryType .
+ex:Area a ex:GeometryType .
+
+# =========================
+# Visual variables
+# =========================
+
+ex:Size a ex:VisualVariable .
+ex:Value a ex:VisualVariable .
+ex:Texture a ex:VisualVariable .
+ex:ColourHue a ex:VisualVariable .
+ex:Orientation a ex:VisualVariable .
+ex:Shape a ex:VisualVariable .
+
+# =========================
+# Data levels
+# =========================
+
+ex:Nominal a ex:DataLevel .
+ex:Ordinal a ex:DataLevel .
+ex:Quantitative a ex:DataLevel .
+ex:Cyclic a ex:DataLevel ;
+    rdfs:comment "In this experiment, directional wind data at point stations, including compass sectors and bearings." .
+
+ex:P08 a ex:Compatibility ;
+    ex:geometry ex:Point ;
+    ex:visualVariable ex:Orientation ;
+    ex:dataLevel ex:Cyclic ;
+    rdfs:comment "Task-specific criterion for reading wind direction directly from symbol orientation. Not a universal restriction on cyclic colour scales." .
+
+# =========================
+# POINT: 7 combinations
+# =========================
+
+ex:P01 a ex:Compatibility ;
+    ex:geometry ex:Point ;
+    ex:visualVariable ex:Size ;
+    ex:dataLevel ex:Ordinal .
+
+ex:P02 a ex:Compatibility ;
+    ex:geometry ex:Point ;
+    ex:visualVariable ex:Size ;
+    ex:dataLevel ex:Quantitative .
+
+ex:P03 a ex:Compatibility ;
+    ex:geometry ex:Point ;
+    ex:visualVariable ex:Value ;
+    ex:dataLevel ex:Ordinal .
+
+ex:P04 a ex:Compatibility ;
+    ex:geometry ex:Point ;
+    ex:visualVariable ex:Texture ;
+    ex:dataLevel ex:Ordinal .
+
+ex:P05 a ex:Compatibility ;
+    ex:geometry ex:Point ;
+    ex:visualVariable ex:ColourHue ;
+    ex:dataLevel ex:Nominal .
+
+ex:P06 a ex:Compatibility ;
+    ex:geometry ex:Point ;
+    ex:visualVariable ex:Orientation ;
+    ex:dataLevel ex:Nominal .
+
+ex:P07 a ex:Compatibility ;
+    ex:geometry ex:Point ;
+    ex:visualVariable ex:Shape ;
+    ex:dataLevel ex:Nominal .
+
+# =========================
+# LINE: 7 combinations
+# =========================
+
+ex:L01 a ex:Compatibility ;
+    ex:geometry ex:Line ;
+    ex:visualVariable ex:Size ;
+    ex:dataLevel ex:Ordinal .
+
+ex:L02 a ex:Compatibility ;
+    ex:geometry ex:Line ;
+    ex:visualVariable ex:Size ;
+    ex:dataLevel ex:Quantitative .
+
+ex:L03 a ex:Compatibility ;
+    ex:geometry ex:Line ;
+    ex:visualVariable ex:Value ;
+    ex:dataLevel ex:Ordinal .
+
+ex:L04 a ex:Compatibility ;
+    ex:geometry ex:Line ;
+    ex:visualVariable ex:Texture ;
+    ex:dataLevel ex:Ordinal .
+
+ex:L05 a ex:Compatibility ;
+    ex:geometry ex:Line ;
+    ex:visualVariable ex:ColourHue ;
+    ex:dataLevel ex:Nominal .
+
+ex:L06 a ex:Compatibility ;
+    ex:geometry ex:Line ;
+    ex:visualVariable ex:Orientation ;
+    ex:dataLevel ex:Nominal .
+
+ex:L07 a ex:Compatibility ;
+    ex:geometry ex:Line ;
+    ex:visualVariable ex:Shape ;
+    ex:dataLevel ex:Nominal .
+
+# =========================
+# AREA: 7 combinations
+# =========================
+
+ex:A01 a ex:Compatibility ;
+    ex:geometry ex:Area ;
+    ex:visualVariable ex:Size ;
+    ex:dataLevel ex:Ordinal .
+
+ex:A02 a ex:Compatibility ;
+    ex:geometry ex:Area ;
+    ex:visualVariable ex:Size ;
+    ex:dataLevel ex:Quantitative .
+
+ex:A03 a ex:Compatibility ;
+    ex:geometry ex:Area ;
+    ex:visualVariable ex:Value ;
+    ex:dataLevel ex:Ordinal .
+
+ex:A04 a ex:Compatibility ;
+    ex:geometry ex:Area ;
+    ex:visualVariable ex:Texture ;
+    ex:dataLevel ex:Ordinal .
+
+ex:A05 a ex:Compatibility ;
+    ex:geometry ex:Area ;
+    ex:visualVariable ex:ColourHue ;
+    ex:dataLevel ex:Nominal .
+
+ex:A06 a ex:Compatibility ;
+    ex:geometry ex:Area ;
+    ex:visualVariable ex:Orientation ;
+    ex:dataLevel ex:Nominal .
+
+ex:A07 a ex:Compatibility ;
+    ex:geometry ex:Area ;
+    ex:visualVariable ex:Shape ;
+    ex:dataLevel ex:Nominal .

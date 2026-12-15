@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Check Cartographic Knowledge · CartoKnowledge</title><link rel="stylesheet" href="style.css"></head>
+<body><header><nav><a href="index.html" class="brand">← CartoKnowledge</a><a href="#methods">Methods</a><a href="#atlas">Maps</a><a href="#results">Results</a><a href="#cases">Cases</a></nav></header>
+<main>
+<section id="knowledge"><small>01 / Knowledge &nbsp; · &nbsp; Cartography experiment</small>
+<h1>Check Cartographic<br><em>Knowledge</em></h1>
+<p class="lead">Ten maps, two vision-language models and three ways to check whether a symbol fits the data it represents.</p>
+<p>We selected six of Bertin’s visual variables from Figure 1 of the UCGIS <a href="https://gistbok-topics.ucgis.org/CV-03-008">GIS&amp;T Body of Knowledge, CV-03-008</a>. Filter the graph by geometry to explore the combinations used in this experiment.</p>
+<div class="compat">
+<h3>Cartographic Compatibility Graph</h3>
+<div id="filters" role="group" aria-label="Geometry type"></div>
+<div class="scroll"><div id="graph"></div></div>
+<div id="counts" aria-live="polite"></div>
+<p id="wind"></p>
+</div>
+<details><summary>From the source figure to 22 experimental rules</summary>
+<p>Our whitelist applies seven combinations to each of point, line and area geometries. It simplifies the source ratings and differs on texture, which we treat as ordinal. The extra point rule P08 requires orientation to show wind direction directly. We added it after inspecting Ex07. Other uses of cyclic colour are outside this task.</p>
+<div id="rules"></div><p><a href="knowledge.ttl">RDF knowledge</a> · <a href="shapes.ttl">SHACL constraints</a></p></details></section>
+<section id="methods"><small>02 / Methods</small><h2>Who makes the decision?</h2>
+<p>Each model sees one anonymous image and the same vocabulary for geometry, visual variable and measurement level. Search and tool use were disabled in the requests.</p>
+<div class="three"><article><b>A</b><h3>VLM only</h3><p>The model extracts the visual encoding and judges its suitability using its own knowledge.</p><code>Image → VLM → Decision</code></article>
+<article><b>B</b><h3>VLM + text</h3><p>The model reads all 22 allowed combinations in the prompt and decides whether each encoding matches.</p><code>Image + rules → VLM → Decision</code></article>
+<article><b>C</b><h3>VLM + SHACL</h3><p>The model extracts observations. Python builds an RDF graph and SHACL checks it against the same 22 combinations.</p><code>Image → VLM → RDF → SHACL</code></article></div>
+<div class="reader"><h3>Experiment prompts</h3>
+<p>Both models received the same user message and one map image per call. Select a method to read its full prompt.</p>
+<div id="promptBtns"><button>A · VLM only</button><button>B · Text</button><button>C · SHACL</button><button id="copy">Copy prompt</button></div>
+<pre tabindex="0" aria-label="Full experiment prompt" id="promptText"></pre></div></section>
+<section id="atlas"><small>03 / Ground truth</small><h2>Ten maps in five pairs</h2><p>Each pair shows the same topic with different symbols. Select a map to inspect its legend, reference encoding and all 18 predictions. PASS and FAIL are the study labels.</p><div id="gallery"></div></section>
+<section id="results"><small>04 / Evaluation</small><h2>How often did they agree<br>with the reference?</h2>
+<p>Three rounds per map and method, with the same shuffled order on both deployments. Two matching PASS or FAIL votes decide the outcome. An unresolved vote still counts in the denominator.</p>
+<div id="tabs"></div><div id="chart" aria-live="polite"></div>
+<h3>Every vote, by map</h3><p>Each cell counts correct decisions out of three. Select a cell to inspect the individual calls. A missing answer never counts as a correct decision.</p><div class="scroll" id="matrix"></div>
+<p class="note">JGU reached the 4,096 output-token limit in 33 of 90 requests, including all nine calls on Ex05 and all nine on Bertin 1. Its reasoning tokens share this budget. Qwen 4 had two malformed JSON responses. Token accounting, hardware and network latency differ across deployments.</p>
+<a id="export" download="cartoknowledge-180.csv">Download 180 trials ↓</a></section>
+<section id="cases"><small>05 / Error analysis</small><h2>Where things went wrong</h2><p>One example per setting. A correct decision can hide an extraction error, and an unfinished response leaves no judgment to check.</p><div id="examples" class="three"></div></section>
+<footer>CartoKnowledge · Exploratory study on ten maps · <a href="#knowledge">Back to top ↑</a></footer>
+</main><dialog><form method="dialog"><button aria-label="Close">×</button></form><div id="detail"></div></dialog>
+<script src="results.js"></script><script src="app.js"></script></body></html>

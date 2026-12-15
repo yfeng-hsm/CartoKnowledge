@@ -1,28 +1,61 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CartoKnowledge · Reading maps with machines</title><link rel="stylesheet" href="style.css"></head>
-<body><header><nav><a href="#knowledge" class="brand">◈ CartoKnowledge</a><a href="#methods">Methods</a><a href="#atlas">Maps</a><a href="#results">Results</a><a href="#cases">Cases</a></nav></header>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CartoKnowledge · Check Cartographic Knowledge</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7f1;color:#153b3e;font:16px/1.5 system-ui,sans-serif}
+main,header{width:min(1120px,91%);margin:auto}
+header,footer,.meta,.action{display:flex;align-items:center;justify-content:space-between}
+header{height:74px;border-bottom:1px solid #c5cec7;font-size:20px;font-weight:720;letter-spacing:-.7px}
+small,.meta{font:600 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.35px}
+header small{color:#59706c}
+h1,h2{font:400 clamp(46px,6.1vw,82px)/1.04 Georgia,serif;letter-spacing:-.05em;margin:0}
+h1{padding:clamp(36px,6vh,78px) 0 16px}
+em{color:#af492b}
+p{color:#455c59;margin:0}
+main>p{font-size:clamp(16px,1.5vw,20px)}
+nav{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:36px 0}
+a{--accent:#17635f;display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border:1px solid #cbd4ce;border-radius:16px;overflow:hidden;transition:box-shadow .2s,border-color .2s}
+a+a{--accent:#a94829}
+a:hover,a:focus-visible{border-color:var(--accent);box-shadow:0 10px 24px #14393612}
+.art{position:relative;overflow:hidden;height:clamp(160px,17vw,224px);background:#e8eeea}
+img{width:100%;height:100%;object-fit:cover;object-position:50% 46%;display:block}
+.art span{position:absolute;left:18px;top:17px;background:var(--accent);color:white;padding:5px 12px;border-radius:18px;font:600 13px monospace}
+.body{display:flex;flex-direction:column;flex:1;padding:clamp(20px,2.4vw,32px)}
+.meta,.action{color:var(--accent)}
+h2{font-size:clamp(36px,4vw,54px);margin:10px 0 14px}
+.body p{margin-bottom:26px}
+.action{margin-top:auto;border-top:1px solid #dfe4df;padding-top:16px;font-weight:650;font-size:15px}
+.action span{font-size:24px;line-height:1}
+footer{font-size:13px;color:#59706c;padding-bottom:24px;gap:12px}
+@media(max-width:740px){nav{grid-template-columns:1fr;margin:24px 0}header small{display:none}header{height:60px}footer{flex-wrap:wrap}.art{height:180px}}
+</style>
+</head>
+<body>
+<header>◈ CartoKnowledge <small>Cartography / Research experiments</small></header>
 <main>
-<section id="knowledge"><small>01 / Knowledge &nbsp; · &nbsp; Cartography experiment</small>
-<h1>Can a model spot a<br>misleading <em>map?</em></h1>
-<p class="lead">Ten maps, two vision-language models and three ways to check whether a symbol fits the data it represents.</p>
-<div id="marks"></div>
-<p>We selected six of Bertin’s visual variables from Figure 1 of the UCGIS <a href="https://gistbok-topics.ucgis.org/CV-03-008">GIS&amp;T Body of Knowledge, CV-03-008</a>. The examples above illustrate how each variable changes a symbol.</p>
-<details><summary>From the source figure to 22 experimental rules</summary>
-<p>Our whitelist applies seven combinations to each of point, line and area geometries. It simplifies the source ratings and differs on texture, which we treat as ordinal. The extra point rule P08 requires orientation to show wind direction directly. We added it after inspecting Ex07. Other uses of cyclic colour are outside this task.</p>
-<div id="rules"></div><p><a href="knowledge.ttl">RDF knowledge</a> · <a href="shapes.ttl">SHACL constraints</a></p></details></section>
-<section id="methods"><small>02 / Methods</small><h2>Who makes the decision?</h2>
-<p>Each model sees one anonymous image and the same vocabulary for geometry, visual variable and measurement level. Search and tool use were disabled in the requests.</p>
-<div class="three"><article><b>A</b><h3>VLM only</h3><p>The model extracts the visual encoding and judges its suitability using its own knowledge.</p><code>Image → VLM → Decision</code></article>
-<article><b>B</b><h3>VLM + text</h3><p>The model reads all 22 allowed combinations in the prompt and decides whether each encoding matches.</p><code>Image + rules → VLM → Decision</code></article>
-<article><b>C</b><h3>VLM + SHACL</h3><p>The model extracts observations. Python builds an RDF graph and SHACL checks it against the same 22 combinations.</p><code>Image → VLM → RDF → SHACL</code></article></div></section>
-<section id="atlas"><small>03 / Ground truth</small><h2>Ten maps in five pairs</h2><p>Each pair shows the same topic with different symbols. Select a map to inspect its legend, reference encoding and all 18 predictions. PASS and FAIL are the study labels.</p><div id="gallery"></div></section>
-<section id="results"><small>04 / Evaluation</small><h2>How often did they agree<br>with the reference?</h2>
-<p>Three rounds per map and method, with the same shuffled order on both deployments. Two matching PASS or FAIL votes decide the outcome. An unresolved vote still counts in the denominator.</p>
-<div id="tabs"></div><div id="chart" aria-live="polite"></div>
-<h3>Every vote, by map</h3><p>Each cell counts correct decisions out of three. Select a cell to inspect the individual calls. A missing answer never counts as a correct decision.</p><div class="scroll" id="matrix"></div>
-<p class="note">JGU reached the 4,096 output-token limit in 33 of 90 requests, including all nine calls on Ex05 and all nine on Bertin 1. Its reasoning tokens share this budget. Qwen 4 had two malformed JSON responses. Token accounting, hardware and network latency differ across deployments.</p>
-<a id="export" download="cartoknowledge-180.csv">Download 180 trials ↓</a></section>
-<section id="cases"><small>05 / Error analysis</small><h2>Where things went wrong</h2><p>One example per setting. A correct decision can hide an extraction error, and an unfinished response leaves no judgment to check.</p><div id="examples" class="three"></div></section>
-<footer>CartoKnowledge · Exploratory study on ten maps · <a href="#knowledge">Back to top ↑</a></footer>
-</main><dialog><form method="dialog"><button aria-label="Close">×</button></form><div id="detail"></div></dialog>
-<script src="results.js"></script><script src="app.js"></script></body></html>
+<h1>Check Cartographic <em>Knowledge</em></h1>
+<p>Choose how to evaluate a map. Test a visual encoding against a fixed rule or review design guidance in context.</p>
+<nav aria-label="Experiments">
+<a href="visual-variables.html">
+<div class="art"><img src="pic/Ex06.png" alt="Population shown by circles of different sizes"><span>01</span></div>
+<div class="body">
+<div class="meta">Strict checks</div>
+<h2>Visual Variables</h2>
+<p>Does the symbol fit the data? Check geometry, visual variable and measurement level against 22 allowed combinations across 10 maps.</p>
+<div class="action">Explore the compatibility graph <span>→</span></div>
+</div></a>
+<a href="book-rules.html">
+<div class="art"><img src="lit/05_isoline.png" alt="Seattle elevation contours and streets"><span>02</span></div>
+<div class="body">
+<div class="meta">Descriptive knowledge</div>
+<h2>Book Rules</h2>
+<p>Which design choices need review? Examine five FRIEDA maps and one Recife map using 44 checks derived from <cite>Mapping for a Sustainable World</cite>.</p>
+<div class="action">Review the evidence <span>→</span></div>
+</div></a>
+</nav>
+<footer><span>CartoKnowledge · Two experiments</span><span>Three rounds per map and method</span></footer>
+</main></body></html>

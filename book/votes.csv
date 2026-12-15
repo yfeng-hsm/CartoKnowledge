@@ -1,0 +1,265 @@
+﻿image,id,field,vote,r1,r2,r3,folders,rule,source
+01_choropleth.png,MSW-2.4-01,projection,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,4 6 11,Use an equal-area projection for thematic area shading or area-normalized density as specified in the text.,§2.4 Map Projections · pp. 30–31 · PDF 22
+01_choropleth.png,MSW-2.4-02,worldProjection,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,4 6 11,Consider a compromise or equal-area projection for world SDG maps.,§2.4 Map Projections · pp. 30–31 · PDF 22
+01_choropleth.png,MSW-2.10-02,singleProgression,PASS,PASS,PASS,PASS,4 6 11,"For ordinal or classed numerical data increasing in one direction, use a sequential scheme.",§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-2
+01_choropleth.png,MSW-2.10-03,twoDirections,NA,NA,NA,NA,4 6 11,"For ordinal or classed numerical data increasing away from a critical midpoint, use a diverging scheme.",§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-3
+01_choropleth.png,MSW-2.10-04,nominalPalette,NA,NA,NA,NA,4 6 11,For unordered nominal classes use a qualitative colour scheme.,§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-4
+01_choropleth.png,MSW-2.10-05,orderedSpectrum,PASS,PASS,PASS,PASS,4 6 11,Avoid spectral schemes for ordered or numerical data unless greens are removed.,§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-4
+01_choropleth.png,MSW-2.11-01,naturalTypeface,NA,NA,NA,NA,4 6 11,Serif faces are recommended for natural features.,§2.11 Typography · pp. 44–45 · PDF 29
+01_choropleth.png,MSW-2.11-02,culturalTypeface,PASS,PASS,PASS,PASS,4 6 11,Sans serif faces are recommended for cultural features.,§2.11 Typography · pp. 44–45 · PDF 29
+01_choropleth.png,MSW-2.11-06,pointOrientation,PASS,PASS,PASS,PASS,4 6 11,Set point labels horizontally or along the graticule.,§2.11 Typography · pp. 44–45 · PDF 29
+01_choropleth.png,MSW-2.11-10,polygonOrientation,PASS,PASS,PASS,PASS,4 6 11,"Label polygons horizontally or along the major axis, spacing characters to fill the area.",§2.11 Typography · pp. 44–45 · PDF 29
+01_choropleth.png,MSW-2.11-11,sizeBySpaceOnly,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,4 6 11,Avoid sizing labels to fit available space alone.,§2.11 Typography · pp. 44–45 · PDF 29
+01_choropleth.png,MSW-2.13-02,axisMatch,PASS,PASS,PASS,PASS,4 6 11,Match layout aspect to the dominant axis of the mapped geography.,§2.13 Layout & Visual Hierarchy · pp. 48–49 · PDF 31
+01_choropleth.png,MSW-2.15-01,zeroMissing,NA,NA,NA,NA,4 6 11,Differentiate missing data from measured zero.,§2.15 Missing Data & Representing Uncertainty · pp. 52–53 · PDF 33
+01_choropleth.png,MSW-2.15-02,olderMark,NA,NA,NA,NA,4 6 11,Mark locations mapped with older observations using a special symbol or footnote.,§2.15 Missing Data & Representing Uncertainty · pp. 52–53 · PDF 33
+01_choropleth.png,MSW-3.3-01,choroplethValues,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,4 6 11,Normalize absolute values to relative values on choropleth maps.,§3.3 Choropleth Maps · pp. 62–63 · PDF 38
+01_choropleth.png,MSW-3.3-02,choroplethProjection,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,4 6 11,Use an equal-area projection for choropleth maps.,§3.3 Choropleth Maps · pp. 62–63 · PDF 38
+01_choropleth.png,MSW-3.4-01,topSymbol,NA,NA,NA,NA,4 6 11,Place smaller overlapping proportional symbols above larger symbols.,§3.4 Proportional Symbol Maps · pp. 64–65 · PDF 39
+01_choropleth.png,MSW-3.4-02,overlapTreatment,NA,NA,NA,NA,4 6 11,Avoid using transparency and an outer stroke together to resolve proportional-symbol overlap.,§3.4 Proportional Symbol Maps · pp. 64–65 · PDF 39
+01_choropleth.png,MSW-3.6-01,sdgLegendContext,NA,PASS,NA,NA,4 6 11,"State location, attribute and time in SDG legend titles instead of relying on the indicator number alone.",§3.6 Map Legends · pp. 68–69 · PDF 41
+01_choropleth.png,MSW-3.6-03,classedLegend,PASS,PASS,PASS,PASS,4 6 11,Include every symbol of a classed thematic scheme in the legend.,§3.6 Map Legends · pp. 68–69 · PDF 41
+01_choropleth.png,MSW-3.6-05,nominalGaps,NA,NA,NA,NA,4 6 11,Leave gaps between nominal legend items to indicate discrete categories.,§3.6 Map Legends · pp. 68–69 · PDF 41
+01_choropleth.png,MSW-3.6-06,quantitativeGaps,FLAG,PASS,FLAG,FLAG,4 6 11,"Avoid gaps between quantitative legend items, even for classed data.",§3.6 Map Legends · pp. 68–69 · PDF 41
+01_choropleth.png,MSW-3.6-07,verticalMinimum,NA,NA,NA,NA,4 6 11,Put the lowest quantitative value at the bottom of a vertical legend.,§3.6 Map Legends · pp. 68–69 · PDF 41
+01_choropleth.png,MSW-3.7-01,bivariateAxes,NA,NA,NA,NA,4 6 11,Show all bivariate symbol combinations using X and Y axes.,§3.7 Bivariate Maps · pp. 70–71 · PDF 42
+01_choropleth.png,MSW-3.8-01,cartogramInput,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,4 6 11,Use absolute values for bivariate cartograms in the visual normalization setting described.,§3.8 Cartograms · pp. 72–73 · PDF 43
+01_choropleth.png,MSW-3.11-02,barOrder,NA,NA,NA,NA,4 6 11,"Order indicator bars by value, ascending or descending, rather than alphabetically.",§3.11 Univariate Diagrams · pp. 78–79 · PDF 46
+01_choropleth.png,MSW-3.11-03,barView,NA,NA,NA,NA,4 6 11,Avoid three-dimensional bar charts.,§3.11 Univariate Diagrams · pp. 78–79 · PDF 46
+01_choropleth.png,MSW-3.12-01,exactShareTotal,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,4 6 11,Avoid pie charts whose shares do not total 100 percent.,§3.12 Comparative Diagrams · pp. 80–81 · PDF 47
+01_choropleth.png,MSW-3.12-02,pieView,NA,NA,NA,NA,4 6 11,Avoid three-dimensional pie charts.,§3.12 Comparative Diagrams · pp. 80–81 · PDF 47
+01_choropleth.png,MSW-4.2-02,machineReadable,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,4 6 11,Use concise machine-readable text to support screen readers and translation.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+01_choropleth.png,MSW-4.2-03,alternativeText,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,4 6 11,Provide alternative text descriptions.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+01_choropleth.png,MSW-4.2-04,videoCaptions,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,4 6 11,Provide captions for video.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+01_choropleth.png,MSW-4.2-07,figureGroundContrast,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,4 6 11,Use at least 4.5:1 contrast between figure and ground.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+01_choropleth.png,MSW-4.2-09,printTypePt,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,4 6 11,Use a minimum type size of 6 points in print.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+01_choropleth.png,MSW-4.2-10,screenTypePt,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,4 6 11,Use a minimum type size of 10 points on screen.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+01_choropleth.png,MSW-4.6-01,trackingCentre,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,4 6 11,"For mobile-first location-centred mapping, update the centre as the user moves.",§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+01_choropleth.png,MSW-4.6-02,forwardUp,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,4 6 11,Support rotation to a forward-up view on mobile.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+01_choropleth.png,MSW-4.6-07,touch,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,4 6 11,Support touch-based direct manipulation.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+01_choropleth.png,MSW-4.6-08,configRibbon,NA,NA,NA,NA,4 6 11,For one-handed interaction place configuration controls in a small bottom ribbon.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+01_choropleth.png,MSW-4.6-09,mobileDialog,NA,NA,NA,NA,4 6 11,"When bottom controls are activated, open a full-map dialog with advanced widgets.",§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+01_choropleth.png,MSW-4.6-10,contextControls,NA,NA,NA,NA,4 6 11,Keep context controls away from the bottom.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+01_choropleth.png,MSW-4.8-02,temporalLegend,NA,NA,NA,NA,4 6 11,Use a temporal legend to relate display time to real time.,§4.8 Animation · pp. 104–105 · PDF 59
+01_choropleth.png,MSW-4.11-01,gutter,NA,NA,NA,NA,4 6 11,Centre the projection so that the atlas gutter crosses negative space.,§4.11 Atlases · pp. 110–111 · PDF 62
+01_choropleth.png,MSW-4.11-02,atlasGrid,NA,NA,NA,NA,4 6 11,Organize atlas spreads on a regular row or column grid.,§4.11 Atlases · pp. 110–111 · PDF 62
+02_qualitative_area.png,MSW-2.4-01,projection,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,1 7 12,Use an equal-area projection for thematic area shading or area-normalized density as specified in the text.,§2.4 Map Projections · pp. 30–31 · PDF 22
+02_qualitative_area.png,MSW-2.4-02,worldProjection,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,1 7 12,Consider a compromise or equal-area projection for world SDG maps.,§2.4 Map Projections · pp. 30–31 · PDF 22
+02_qualitative_area.png,MSW-2.10-02,singleProgression,NA,NA,NA,NA,1 7 12,"For ordinal or classed numerical data increasing in one direction, use a sequential scheme.",§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-2
+02_qualitative_area.png,MSW-2.10-03,twoDirections,NA,NA,NA,NA,1 7 12,"For ordinal or classed numerical data increasing away from a critical midpoint, use a diverging scheme.",§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-3
+02_qualitative_area.png,MSW-2.10-04,nominalPalette,PASS,PASS,PASS,PASS,1 7 12,For unordered nominal classes use a qualitative colour scheme.,§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-4
+02_qualitative_area.png,MSW-2.10-05,orderedSpectrum,NA,NA,UNKNOWN,NA,1 7 12,Avoid spectral schemes for ordered or numerical data unless greens are removed.,§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-4
+02_qualitative_area.png,MSW-2.11-01,naturalTypeface,PASS,PASS,PASS,PASS,1 7 12,Serif faces are recommended for natural features.,§2.11 Typography · pp. 44–45 · PDF 29
+02_qualitative_area.png,MSW-2.11-02,culturalTypeface,NA,PASS,NA,NA,1 7 12,Sans serif faces are recommended for cultural features.,§2.11 Typography · pp. 44–45 · PDF 29
+02_qualitative_area.png,MSW-2.11-06,pointOrientation,NA,NA,NA,NA,1 7 12,Set point labels horizontally or along the graticule.,§2.11 Typography · pp. 44–45 · PDF 29
+02_qualitative_area.png,MSW-2.11-10,polygonOrientation,PASS,PASS,PASS,PASS,1 7 12,"Label polygons horizontally or along the major axis, spacing characters to fill the area.",§2.11 Typography · pp. 44–45 · PDF 29
+02_qualitative_area.png,MSW-2.11-11,sizeBySpaceOnly,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,1 7 12,Avoid sizing labels to fit available space alone.,§2.11 Typography · pp. 44–45 · PDF 29
+02_qualitative_area.png,MSW-2.13-02,axisMatch,PASS,PASS,PASS,PASS,1 7 12,Match layout aspect to the dominant axis of the mapped geography.,§2.13 Layout & Visual Hierarchy · pp. 48–49 · PDF 31
+02_qualitative_area.png,MSW-2.15-01,zeroMissing,NA,NA,NA,NA,1 7 12,Differentiate missing data from measured zero.,§2.15 Missing Data & Representing Uncertainty · pp. 52–53 · PDF 33
+02_qualitative_area.png,MSW-2.15-02,olderMark,NA,NA,NA,NA,1 7 12,Mark locations mapped with older observations using a special symbol or footnote.,§2.15 Missing Data & Representing Uncertainty · pp. 52–53 · PDF 33
+02_qualitative_area.png,MSW-3.3-01,choroplethValues,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,1 7 12,Normalize absolute values to relative values on choropleth maps.,§3.3 Choropleth Maps · pp. 62–63 · PDF 38
+02_qualitative_area.png,MSW-3.3-02,choroplethProjection,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,1 7 12,Use an equal-area projection for choropleth maps.,§3.3 Choropleth Maps · pp. 62–63 · PDF 38
+02_qualitative_area.png,MSW-3.4-01,topSymbol,NA,NA,NA,NA,1 7 12,Place smaller overlapping proportional symbols above larger symbols.,§3.4 Proportional Symbol Maps · pp. 64–65 · PDF 39
+02_qualitative_area.png,MSW-3.4-02,overlapTreatment,NA,NA,NA,NA,1 7 12,Avoid using transparency and an outer stroke together to resolve proportional-symbol overlap.,§3.4 Proportional Symbol Maps · pp. 64–65 · PDF 39
+02_qualitative_area.png,MSW-3.6-01,sdgLegendContext,NA,NA,NA,NA,1 7 12,"State location, attribute and time in SDG legend titles instead of relying on the indicator number alone.",§3.6 Map Legends · pp. 68–69 · PDF 41
+02_qualitative_area.png,MSW-3.6-03,classedLegend,PASS,PASS,PASS,PASS,1 7 12,Include every symbol of a classed thematic scheme in the legend.,§3.6 Map Legends · pp. 68–69 · PDF 41
+02_qualitative_area.png,MSW-3.6-05,nominalGaps,PASS,PASS,PASS,PASS,1 7 12,Leave gaps between nominal legend items to indicate discrete categories.,§3.6 Map Legends · pp. 68–69 · PDF 41
+02_qualitative_area.png,MSW-3.6-06,quantitativeGaps,NA,NA,NA,NA,1 7 12,"Avoid gaps between quantitative legend items, even for classed data.",§3.6 Map Legends · pp. 68–69 · PDF 41
+02_qualitative_area.png,MSW-3.6-07,verticalMinimum,NA,NA,NA,NA,1 7 12,Put the lowest quantitative value at the bottom of a vertical legend.,§3.6 Map Legends · pp. 68–69 · PDF 41
+02_qualitative_area.png,MSW-3.7-01,bivariateAxes,NA,NA,NA,NA,1 7 12,Show all bivariate symbol combinations using X and Y axes.,§3.7 Bivariate Maps · pp. 70–71 · PDF 42
+02_qualitative_area.png,MSW-3.8-01,cartogramInput,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,1 7 12,Use absolute values for bivariate cartograms in the visual normalization setting described.,§3.8 Cartograms · pp. 72–73 · PDF 43
+02_qualitative_area.png,MSW-3.11-02,barOrder,NA,NA,NA,NA,1 7 12,"Order indicator bars by value, ascending or descending, rather than alphabetically.",§3.11 Univariate Diagrams · pp. 78–79 · PDF 46
+02_qualitative_area.png,MSW-3.11-03,barView,NA,NA,NA,NA,1 7 12,Avoid three-dimensional bar charts.,§3.11 Univariate Diagrams · pp. 78–79 · PDF 46
+02_qualitative_area.png,MSW-3.12-01,exactShareTotal,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,1 7 12,Avoid pie charts whose shares do not total 100 percent.,§3.12 Comparative Diagrams · pp. 80–81 · PDF 47
+02_qualitative_area.png,MSW-3.12-02,pieView,NA,NA,NA,NA,1 7 12,Avoid three-dimensional pie charts.,§3.12 Comparative Diagrams · pp. 80–81 · PDF 47
+02_qualitative_area.png,MSW-4.2-02,machineReadable,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,1 7 12,Use concise machine-readable text to support screen readers and translation.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+02_qualitative_area.png,MSW-4.2-03,alternativeText,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,1 7 12,Provide alternative text descriptions.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+02_qualitative_area.png,MSW-4.2-04,videoCaptions,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,1 7 12,Provide captions for video.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+02_qualitative_area.png,MSW-4.2-07,figureGroundContrast,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,1 7 12,Use at least 4.5:1 contrast between figure and ground.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+02_qualitative_area.png,MSW-4.2-09,printTypePt,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,1 7 12,Use a minimum type size of 6 points in print.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+02_qualitative_area.png,MSW-4.2-10,screenTypePt,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,1 7 12,Use a minimum type size of 10 points on screen.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+02_qualitative_area.png,MSW-4.6-01,trackingCentre,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,1 7 12,"For mobile-first location-centred mapping, update the centre as the user moves.",§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+02_qualitative_area.png,MSW-4.6-02,forwardUp,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,1 7 12,Support rotation to a forward-up view on mobile.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+02_qualitative_area.png,MSW-4.6-07,touch,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,1 7 12,Support touch-based direct manipulation.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+02_qualitative_area.png,MSW-4.6-08,configRibbon,NA,NA,NA,NA,1 7 12,For one-handed interaction place configuration controls in a small bottom ribbon.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+02_qualitative_area.png,MSW-4.6-09,mobileDialog,NA,NA,NA,NA,1 7 12,"When bottom controls are activated, open a full-map dialog with advanced widgets.",§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+02_qualitative_area.png,MSW-4.6-10,contextControls,NA,NA,NA,NA,1 7 12,Keep context controls away from the bottom.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+02_qualitative_area.png,MSW-4.8-02,temporalLegend,NA,NA,NA,NA,1 7 12,Use a temporal legend to relate display time to real time.,§4.8 Animation · pp. 104–105 · PDF 59
+02_qualitative_area.png,MSW-4.11-01,gutter,NA,NA,NA,NA,1 7 12,Centre the projection so that the atlas gutter crosses negative space.,§4.11 Atlases · pp. 110–111 · PDF 62
+02_qualitative_area.png,MSW-4.11-02,atlasGrid,NA,NA,NA,NA,1 7 12,Organize atlas spreads on a regular row or column grid.,§4.11 Atlases · pp. 110–111 · PDF 62
+03_dot_density.png,MSW-2.4-01,projection,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,2 8 13,Use an equal-area projection for thematic area shading or area-normalized density as specified in the text.,§2.4 Map Projections · pp. 30–31 · PDF 22
+03_dot_density.png,MSW-2.4-02,worldProjection,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,2 8 13,Consider a compromise or equal-area projection for world SDG maps.,§2.4 Map Projections · pp. 30–31 · PDF 22
+03_dot_density.png,MSW-2.10-02,singleProgression,NA,NA,NA,NA,2 8 13,"For ordinal or classed numerical data increasing in one direction, use a sequential scheme.",§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-2
+03_dot_density.png,MSW-2.10-03,twoDirections,NA,NA,NA,NA,2 8 13,"For ordinal or classed numerical data increasing away from a critical midpoint, use a diverging scheme.",§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-3
+03_dot_density.png,MSW-2.10-04,nominalPalette,PASS,PASS,NA,PASS,2 8 13,For unordered nominal classes use a qualitative colour scheme.,§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-4
+03_dot_density.png,MSW-2.10-05,orderedSpectrum,NA,PASS,NA,NA,2 8 13,Avoid spectral schemes for ordered or numerical data unless greens are removed.,§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-4
+03_dot_density.png,MSW-2.11-01,naturalTypeface,PASS,PASS,PASS,PASS,2 8 13,Serif faces are recommended for natural features.,§2.11 Typography · pp. 44–45 · PDF 29
+03_dot_density.png,MSW-2.11-02,culturalTypeface,PASS,PASS,PASS,NA,2 8 13,Sans serif faces are recommended for cultural features.,§2.11 Typography · pp. 44–45 · PDF 29
+03_dot_density.png,MSW-2.11-06,pointOrientation,NA,NA,NA,NA,2 8 13,Set point labels horizontally or along the graticule.,§2.11 Typography · pp. 44–45 · PDF 29
+03_dot_density.png,MSW-2.11-10,polygonOrientation,PASS,PASS,PASS,PASS,2 8 13,"Label polygons horizontally or along the major axis, spacing characters to fill the area.",§2.11 Typography · pp. 44–45 · PDF 29
+03_dot_density.png,MSW-2.11-11,sizeBySpaceOnly,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,2 8 13,Avoid sizing labels to fit available space alone.,§2.11 Typography · pp. 44–45 · PDF 29
+03_dot_density.png,MSW-2.13-02,axisMatch,PASS,PASS,PASS,PASS,2 8 13,Match layout aspect to the dominant axis of the mapped geography.,§2.13 Layout & Visual Hierarchy · pp. 48–49 · PDF 31
+03_dot_density.png,MSW-2.15-01,zeroMissing,NA,FLAG,NA,NA,2 8 13,Differentiate missing data from measured zero.,§2.15 Missing Data & Representing Uncertainty · pp. 52–53 · PDF 33
+03_dot_density.png,MSW-2.15-02,olderMark,NA,NA,NA,NA,2 8 13,Mark locations mapped with older observations using a special symbol or footnote.,§2.15 Missing Data & Representing Uncertainty · pp. 52–53 · PDF 33
+03_dot_density.png,MSW-3.3-01,choroplethValues,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,2 8 13,Normalize absolute values to relative values on choropleth maps.,§3.3 Choropleth Maps · pp. 62–63 · PDF 38
+03_dot_density.png,MSW-3.3-02,choroplethProjection,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,2 8 13,Use an equal-area projection for choropleth maps.,§3.3 Choropleth Maps · pp. 62–63 · PDF 38
+03_dot_density.png,MSW-3.4-01,topSymbol,NA,NA,NA,NA,2 8 13,Place smaller overlapping proportional symbols above larger symbols.,§3.4 Proportional Symbol Maps · pp. 64–65 · PDF 39
+03_dot_density.png,MSW-3.4-02,overlapTreatment,NA,NA,NA,NA,2 8 13,Avoid using transparency and an outer stroke together to resolve proportional-symbol overlap.,§3.4 Proportional Symbol Maps · pp. 64–65 · PDF 39
+03_dot_density.png,MSW-3.6-01,sdgLegendContext,NA,NA,NA,NA,2 8 13,"State location, attribute and time in SDG legend titles instead of relying on the indicator number alone.",§3.6 Map Legends · pp. 68–69 · PDF 41
+03_dot_density.png,MSW-3.6-03,classedLegend,SPLIT,PASS,UNKNOWN,NA,2 8 13,Include every symbol of a classed thematic scheme in the legend.,§3.6 Map Legends · pp. 68–69 · PDF 41
+03_dot_density.png,MSW-3.6-05,nominalGaps,PASS,PASS,NA,PASS,2 8 13,Leave gaps between nominal legend items to indicate discrete categories.,§3.6 Map Legends · pp. 68–69 · PDF 41
+03_dot_density.png,MSW-3.6-06,quantitativeGaps,NA,NA,NA,NA,2 8 13,"Avoid gaps between quantitative legend items, even for classed data.",§3.6 Map Legends · pp. 68–69 · PDF 41
+03_dot_density.png,MSW-3.6-07,verticalMinimum,NA,NA,NA,NA,2 8 13,Put the lowest quantitative value at the bottom of a vertical legend.,§3.6 Map Legends · pp. 68–69 · PDF 41
+03_dot_density.png,MSW-3.7-01,bivariateAxes,NA,NA,NA,NA,2 8 13,Show all bivariate symbol combinations using X and Y axes.,§3.7 Bivariate Maps · pp. 70–71 · PDF 42
+03_dot_density.png,MSW-3.8-01,cartogramInput,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,2 8 13,Use absolute values for bivariate cartograms in the visual normalization setting described.,§3.8 Cartograms · pp. 72–73 · PDF 43
+03_dot_density.png,MSW-3.11-02,barOrder,NA,NA,NA,NA,2 8 13,"Order indicator bars by value, ascending or descending, rather than alphabetically.",§3.11 Univariate Diagrams · pp. 78–79 · PDF 46
+03_dot_density.png,MSW-3.11-03,barView,NA,NA,NA,NA,2 8 13,Avoid three-dimensional bar charts.,§3.11 Univariate Diagrams · pp. 78–79 · PDF 46
+03_dot_density.png,MSW-3.12-01,exactShareTotal,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,2 8 13,Avoid pie charts whose shares do not total 100 percent.,§3.12 Comparative Diagrams · pp. 80–81 · PDF 47
+03_dot_density.png,MSW-3.12-02,pieView,NA,NA,NA,NA,2 8 13,Avoid three-dimensional pie charts.,§3.12 Comparative Diagrams · pp. 80–81 · PDF 47
+03_dot_density.png,MSW-4.2-02,machineReadable,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,2 8 13,Use concise machine-readable text to support screen readers and translation.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+03_dot_density.png,MSW-4.2-03,alternativeText,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,2 8 13,Provide alternative text descriptions.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+03_dot_density.png,MSW-4.2-04,videoCaptions,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,2 8 13,Provide captions for video.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+03_dot_density.png,MSW-4.2-07,figureGroundContrast,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,2 8 13,Use at least 4.5:1 contrast between figure and ground.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+03_dot_density.png,MSW-4.2-09,printTypePt,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,2 8 13,Use a minimum type size of 6 points in print.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+03_dot_density.png,MSW-4.2-10,screenTypePt,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,2 8 13,Use a minimum type size of 10 points on screen.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+03_dot_density.png,MSW-4.6-01,trackingCentre,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,2 8 13,"For mobile-first location-centred mapping, update the centre as the user moves.",§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+03_dot_density.png,MSW-4.6-02,forwardUp,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,2 8 13,Support rotation to a forward-up view on mobile.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+03_dot_density.png,MSW-4.6-07,touch,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,2 8 13,Support touch-based direct manipulation.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+03_dot_density.png,MSW-4.6-08,configRibbon,NA,NA,NA,NA,2 8 13,For one-handed interaction place configuration controls in a small bottom ribbon.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+03_dot_density.png,MSW-4.6-09,mobileDialog,NA,NA,NA,NA,2 8 13,"When bottom controls are activated, open a full-map dialog with advanced widgets.",§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+03_dot_density.png,MSW-4.6-10,contextControls,NA,NA,NA,NA,2 8 13,Keep context controls away from the bottom.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+03_dot_density.png,MSW-4.8-02,temporalLegend,NA,NA,NA,NA,2 8 13,Use a temporal legend to relate display time to real time.,§4.8 Animation · pp. 104–105 · PDF 59
+03_dot_density.png,MSW-4.11-01,gutter,NA,NA,NA,NA,2 8 13,Centre the projection so that the atlas gutter crosses negative space.,§4.11 Atlases · pp. 110–111 · PDF 62
+03_dot_density.png,MSW-4.11-02,atlasGrid,NA,NA,NA,NA,2 8 13,Organize atlas spreads on a regular row or column grid.,§4.11 Atlases · pp. 110–111 · PDF 62
+04_classified_point.png,MSW-2.4-01,projection,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,3 5 14,Use an equal-area projection for thematic area shading or area-normalized density as specified in the text.,§2.4 Map Projections · pp. 30–31 · PDF 22
+04_classified_point.png,MSW-2.4-02,worldProjection,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,3 5 14,Consider a compromise or equal-area projection for world SDG maps.,§2.4 Map Projections · pp. 30–31 · PDF 22
+04_classified_point.png,MSW-2.10-02,singleProgression,PASS,PASS,PASS,PASS,3 5 14,"For ordinal or classed numerical data increasing in one direction, use a sequential scheme.",§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-2
+04_classified_point.png,MSW-2.10-03,twoDirections,NA,NA,NA,NA,3 5 14,"For ordinal or classed numerical data increasing away from a critical midpoint, use a diverging scheme.",§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-3
+04_classified_point.png,MSW-2.10-04,nominalPalette,NA,NA,NA,NA,3 5 14,For unordered nominal classes use a qualitative colour scheme.,§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-4
+04_classified_point.png,MSW-2.10-05,orderedSpectrum,UNKNOWN,UNKNOWN,PASS,UNKNOWN,3 5 14,Avoid spectral schemes for ordered or numerical data unless greens are removed.,§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-4
+04_classified_point.png,MSW-2.11-01,naturalTypeface,NA,NA,FLAG,NA,3 5 14,Serif faces are recommended for natural features.,§2.11 Typography · pp. 44–45 · PDF 29
+04_classified_point.png,MSW-2.11-02,culturalTypeface,PASS,PASS,PASS,PASS,3 5 14,Sans serif faces are recommended for cultural features.,§2.11 Typography · pp. 44–45 · PDF 29
+04_classified_point.png,MSW-2.11-06,pointOrientation,NA,NA,NA,NA,3 5 14,Set point labels horizontally or along the graticule.,§2.11 Typography · pp. 44–45 · PDF 29
+04_classified_point.png,MSW-2.11-10,polygonOrientation,NA,NA,NA,NA,3 5 14,"Label polygons horizontally or along the major axis, spacing characters to fill the area.",§2.11 Typography · pp. 44–45 · PDF 29
+04_classified_point.png,MSW-2.11-11,sizeBySpaceOnly,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,3 5 14,Avoid sizing labels to fit available space alone.,§2.11 Typography · pp. 44–45 · PDF 29
+04_classified_point.png,MSW-2.13-02,axisMatch,PASS,PASS,PASS,UNKNOWN,3 5 14,Match layout aspect to the dominant axis of the mapped geography.,§2.13 Layout & Visual Hierarchy · pp. 48–49 · PDF 31
+04_classified_point.png,MSW-2.15-01,zeroMissing,NA,NA,NA,NA,3 5 14,Differentiate missing data from measured zero.,§2.15 Missing Data & Representing Uncertainty · pp. 52–53 · PDF 33
+04_classified_point.png,MSW-2.15-02,olderMark,NA,NA,NA,NA,3 5 14,Mark locations mapped with older observations using a special symbol or footnote.,§2.15 Missing Data & Representing Uncertainty · pp. 52–53 · PDF 33
+04_classified_point.png,MSW-3.3-01,choroplethValues,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,3 5 14,Normalize absolute values to relative values on choropleth maps.,§3.3 Choropleth Maps · pp. 62–63 · PDF 38
+04_classified_point.png,MSW-3.3-02,choroplethProjection,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,3 5 14,Use an equal-area projection for choropleth maps.,§3.3 Choropleth Maps · pp. 62–63 · PDF 38
+04_classified_point.png,MSW-3.4-01,topSymbol,NA,NA,NA,NA,3 5 14,Place smaller overlapping proportional symbols above larger symbols.,§3.4 Proportional Symbol Maps · pp. 64–65 · PDF 39
+04_classified_point.png,MSW-3.4-02,overlapTreatment,NA,NA,NA,NA,3 5 14,Avoid using transparency and an outer stroke together to resolve proportional-symbol overlap.,§3.4 Proportional Symbol Maps · pp. 64–65 · PDF 39
+04_classified_point.png,MSW-3.6-01,sdgLegendContext,NA,NA,NA,NA,3 5 14,"State location, attribute and time in SDG legend titles instead of relying on the indicator number alone.",§3.6 Map Legends · pp. 68–69 · PDF 41
+04_classified_point.png,MSW-3.6-03,classedLegend,PASS,PASS,PASS,PASS,3 5 14,Include every symbol of a classed thematic scheme in the legend.,§3.6 Map Legends · pp. 68–69 · PDF 41
+04_classified_point.png,MSW-3.6-05,nominalGaps,NA,NA,NA,NA,3 5 14,Leave gaps between nominal legend items to indicate discrete categories.,§3.6 Map Legends · pp. 68–69 · PDF 41
+04_classified_point.png,MSW-3.6-06,quantitativeGaps,PASS,PASS,PASS,PASS,3 5 14,"Avoid gaps between quantitative legend items, even for classed data.",§3.6 Map Legends · pp. 68–69 · PDF 41
+04_classified_point.png,MSW-3.6-07,verticalMinimum,FLAG,FLAG,FLAG,FLAG,3 5 14,Put the lowest quantitative value at the bottom of a vertical legend.,§3.6 Map Legends · pp. 68–69 · PDF 41
+04_classified_point.png,MSW-3.7-01,bivariateAxes,NA,NA,NA,NA,3 5 14,Show all bivariate symbol combinations using X and Y axes.,§3.7 Bivariate Maps · pp. 70–71 · PDF 42
+04_classified_point.png,MSW-3.8-01,cartogramInput,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,3 5 14,Use absolute values for bivariate cartograms in the visual normalization setting described.,§3.8 Cartograms · pp. 72–73 · PDF 43
+04_classified_point.png,MSW-3.11-02,barOrder,NA,NA,NA,NA,3 5 14,"Order indicator bars by value, ascending or descending, rather than alphabetically.",§3.11 Univariate Diagrams · pp. 78–79 · PDF 46
+04_classified_point.png,MSW-3.11-03,barView,NA,NA,NA,NA,3 5 14,Avoid three-dimensional bar charts.,§3.11 Univariate Diagrams · pp. 78–79 · PDF 46
+04_classified_point.png,MSW-3.12-01,exactShareTotal,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,3 5 14,Avoid pie charts whose shares do not total 100 percent.,§3.12 Comparative Diagrams · pp. 80–81 · PDF 47
+04_classified_point.png,MSW-3.12-02,pieView,NA,NA,NA,NA,3 5 14,Avoid three-dimensional pie charts.,§3.12 Comparative Diagrams · pp. 80–81 · PDF 47
+04_classified_point.png,MSW-4.2-02,machineReadable,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,3 5 14,Use concise machine-readable text to support screen readers and translation.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+04_classified_point.png,MSW-4.2-03,alternativeText,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,3 5 14,Provide alternative text descriptions.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+04_classified_point.png,MSW-4.2-04,videoCaptions,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,3 5 14,Provide captions for video.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+04_classified_point.png,MSW-4.2-07,figureGroundContrast,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,3 5 14,Use at least 4.5:1 contrast between figure and ground.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+04_classified_point.png,MSW-4.2-09,printTypePt,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,3 5 14,Use a minimum type size of 6 points in print.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+04_classified_point.png,MSW-4.2-10,screenTypePt,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,3 5 14,Use a minimum type size of 10 points on screen.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+04_classified_point.png,MSW-4.6-01,trackingCentre,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,3 5 14,"For mobile-first location-centred mapping, update the centre as the user moves.",§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+04_classified_point.png,MSW-4.6-02,forwardUp,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,3 5 14,Support rotation to a forward-up view on mobile.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+04_classified_point.png,MSW-4.6-07,touch,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,3 5 14,Support touch-based direct manipulation.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+04_classified_point.png,MSW-4.6-08,configRibbon,NA,NA,NA,NA,3 5 14,For one-handed interaction place configuration controls in a small bottom ribbon.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+04_classified_point.png,MSW-4.6-09,mobileDialog,NA,NA,NA,NA,3 5 14,"When bottom controls are activated, open a full-map dialog with advanced widgets.",§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+04_classified_point.png,MSW-4.6-10,contextControls,NA,NA,NA,NA,3 5 14,Keep context controls away from the bottom.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+04_classified_point.png,MSW-4.8-02,temporalLegend,NA,NA,NA,NA,3 5 14,Use a temporal legend to relate display time to real time.,§4.8 Animation · pp. 104–105 · PDF 59
+04_classified_point.png,MSW-4.11-01,gutter,NA,NA,NA,NA,3 5 14,Centre the projection so that the atlas gutter crosses negative space.,§4.11 Atlases · pp. 110–111 · PDF 62
+04_classified_point.png,MSW-4.11-02,atlasGrid,NA,NA,NA,NA,3 5 14,Organize atlas spreads on a regular row or column grid.,§4.11 Atlases · pp. 110–111 · PDF 62
+05_isoline.png,MSW-2.4-01,projection,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 9 10,Use an equal-area projection for thematic area shading or area-normalized density as specified in the text.,§2.4 Map Projections · pp. 30–31 · PDF 22
+05_isoline.png,MSW-2.4-02,worldProjection,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 9 10,Consider a compromise or equal-area projection for world SDG maps.,§2.4 Map Projections · pp. 30–31 · PDF 22
+05_isoline.png,MSW-2.10-02,singleProgression,PASS,PASS,PASS,PASS,0 9 10,"For ordinal or classed numerical data increasing in one direction, use a sequential scheme.",§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-2
+05_isoline.png,MSW-2.10-03,twoDirections,NA,NA,NA,NA,0 9 10,"For ordinal or classed numerical data increasing away from a critical midpoint, use a diverging scheme.",§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-3
+05_isoline.png,MSW-2.10-04,nominalPalette,NA,NA,NA,NA,0 9 10,For unordered nominal classes use a qualitative colour scheme.,§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-4
+05_isoline.png,MSW-2.10-05,orderedSpectrum,PASS,PASS,PASS,PASS,0 9 10,Avoid spectral schemes for ordered or numerical data unless greens are removed.,§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-4
+05_isoline.png,MSW-2.11-01,naturalTypeface,NA,NA,NA,NA,0 9 10,Serif faces are recommended for natural features.,§2.11 Typography · pp. 44–45 · PDF 29
+05_isoline.png,MSW-2.11-02,culturalTypeface,SPLIT,PASS,FLAG,UNKNOWN,0 9 10,Sans serif faces are recommended for cultural features.,§2.11 Typography · pp. 44–45 · PDF 29
+05_isoline.png,MSW-2.11-06,pointOrientation,NA,PASS,NA,NA,0 9 10,Set point labels horizontally or along the graticule.,§2.11 Typography · pp. 44–45 · PDF 29
+05_isoline.png,MSW-2.11-10,polygonOrientation,NA,NA,NA,NA,0 9 10,"Label polygons horizontally or along the major axis, spacing characters to fill the area.",§2.11 Typography · pp. 44–45 · PDF 29
+05_isoline.png,MSW-2.11-11,sizeBySpaceOnly,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 9 10,Avoid sizing labels to fit available space alone.,§2.11 Typography · pp. 44–45 · PDF 29
+05_isoline.png,MSW-2.13-02,axisMatch,PASS,PASS,PASS,PASS,0 9 10,Match layout aspect to the dominant axis of the mapped geography.,§2.13 Layout & Visual Hierarchy · pp. 48–49 · PDF 31
+05_isoline.png,MSW-2.15-01,zeroMissing,NA,NA,NA,NA,0 9 10,Differentiate missing data from measured zero.,§2.15 Missing Data & Representing Uncertainty · pp. 52–53 · PDF 33
+05_isoline.png,MSW-2.15-02,olderMark,NA,NA,NA,NA,0 9 10,Mark locations mapped with older observations using a special symbol or footnote.,§2.15 Missing Data & Representing Uncertainty · pp. 52–53 · PDF 33
+05_isoline.png,MSW-3.3-01,choroplethValues,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 9 10,Normalize absolute values to relative values on choropleth maps.,§3.3 Choropleth Maps · pp. 62–63 · PDF 38
+05_isoline.png,MSW-3.3-02,choroplethProjection,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 9 10,Use an equal-area projection for choropleth maps.,§3.3 Choropleth Maps · pp. 62–63 · PDF 38
+05_isoline.png,MSW-3.4-01,topSymbol,NA,NA,NA,NA,0 9 10,Place smaller overlapping proportional symbols above larger symbols.,§3.4 Proportional Symbol Maps · pp. 64–65 · PDF 39
+05_isoline.png,MSW-3.4-02,overlapTreatment,NA,NA,NA,NA,0 9 10,Avoid using transparency and an outer stroke together to resolve proportional-symbol overlap.,§3.4 Proportional Symbol Maps · pp. 64–65 · PDF 39
+05_isoline.png,MSW-3.6-01,sdgLegendContext,NA,NA,NA,NA,0 9 10,"State location, attribute and time in SDG legend titles instead of relying on the indicator number alone.",§3.6 Map Legends · pp. 68–69 · PDF 41
+05_isoline.png,MSW-3.6-03,classedLegend,PASS,PASS,PASS,PASS,0 9 10,Include every symbol of a classed thematic scheme in the legend.,§3.6 Map Legends · pp. 68–69 · PDF 41
+05_isoline.png,MSW-3.6-05,nominalGaps,PASS,NA,PASS,PASS,0 9 10,Leave gaps between nominal legend items to indicate discrete categories.,§3.6 Map Legends · pp. 68–69 · PDF 41
+05_isoline.png,MSW-3.6-06,quantitativeGaps,PASS,PASS,UNKNOWN,PASS,0 9 10,"Avoid gaps between quantitative legend items, even for classed data.",§3.6 Map Legends · pp. 68–69 · PDF 41
+05_isoline.png,MSW-3.6-07,verticalMinimum,FLAG,FLAG,FLAG,FLAG,0 9 10,Put the lowest quantitative value at the bottom of a vertical legend.,§3.6 Map Legends · pp. 68–69 · PDF 41
+05_isoline.png,MSW-3.7-01,bivariateAxes,NA,NA,NA,NA,0 9 10,Show all bivariate symbol combinations using X and Y axes.,§3.7 Bivariate Maps · pp. 70–71 · PDF 42
+05_isoline.png,MSW-3.8-01,cartogramInput,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 9 10,Use absolute values for bivariate cartograms in the visual normalization setting described.,§3.8 Cartograms · pp. 72–73 · PDF 43
+05_isoline.png,MSW-3.11-02,barOrder,NA,NA,NA,NA,0 9 10,"Order indicator bars by value, ascending or descending, rather than alphabetically.",§3.11 Univariate Diagrams · pp. 78–79 · PDF 46
+05_isoline.png,MSW-3.11-03,barView,NA,NA,NA,NA,0 9 10,Avoid three-dimensional bar charts.,§3.11 Univariate Diagrams · pp. 78–79 · PDF 46
+05_isoline.png,MSW-3.12-01,exactShareTotal,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 9 10,Avoid pie charts whose shares do not total 100 percent.,§3.12 Comparative Diagrams · pp. 80–81 · PDF 47
+05_isoline.png,MSW-3.12-02,pieView,NA,NA,NA,NA,0 9 10,Avoid three-dimensional pie charts.,§3.12 Comparative Diagrams · pp. 80–81 · PDF 47
+05_isoline.png,MSW-4.2-02,machineReadable,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 9 10,Use concise machine-readable text to support screen readers and translation.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+05_isoline.png,MSW-4.2-03,alternativeText,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 9 10,Provide alternative text descriptions.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+05_isoline.png,MSW-4.2-04,videoCaptions,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 9 10,Provide captions for video.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+05_isoline.png,MSW-4.2-07,figureGroundContrast,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 9 10,Use at least 4.5:1 contrast between figure and ground.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+05_isoline.png,MSW-4.2-09,printTypePt,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 9 10,Use a minimum type size of 6 points in print.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+05_isoline.png,MSW-4.2-10,screenTypePt,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 9 10,Use a minimum type size of 10 points on screen.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+05_isoline.png,MSW-4.6-01,trackingCentre,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 9 10,"For mobile-first location-centred mapping, update the centre as the user moves.",§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+05_isoline.png,MSW-4.6-02,forwardUp,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 9 10,Support rotation to a forward-up view on mobile.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+05_isoline.png,MSW-4.6-07,touch,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 9 10,Support touch-based direct manipulation.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+05_isoline.png,MSW-4.6-08,configRibbon,NA,NA,NA,NA,0 9 10,For one-handed interaction place configuration controls in a small bottom ribbon.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+05_isoline.png,MSW-4.6-09,mobileDialog,NA,NA,NA,NA,0 9 10,"When bottom controls are activated, open a full-map dialog with advanced widgets.",§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+05_isoline.png,MSW-4.6-10,contextControls,NA,NA,NA,NA,0 9 10,Keep context controls away from the bottom.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+05_isoline.png,MSW-4.8-02,temporalLegend,NA,NA,NA,NA,0 9 10,Use a temporal legend to relate display time to real time.,§4.8 Animation · pp. 104–105 · PDF 59
+05_isoline.png,MSW-4.11-01,gutter,NA,NA,NA,NA,0 9 10,Centre the projection so that the atlas gutter crosses negative space.,§4.11 Atlases · pp. 110–111 · PDF 62
+05_isoline.png,MSW-4.11-02,atlasGrid,NA,NA,NA,NA,0 9 10,Organize atlas spreads on a regular row or column grid.,§4.11 Atlases · pp. 110–111 · PDF 62
+08_manual-layout.webp,MSW-2.4-01,projection,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 1 2,Use an equal-area projection for thematic area shading or area-normalized density as specified in the text.,§2.4 Map Projections · pp. 30–31 · PDF 22
+08_manual-layout.webp,MSW-2.4-02,worldProjection,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 1 2,Consider a compromise or equal-area projection for world SDG maps.,§2.4 Map Projections · pp. 30–31 · PDF 22
+08_manual-layout.webp,MSW-2.10-02,singleProgression,NA,NA,NA,NA,0 1 2,"For ordinal or classed numerical data increasing in one direction, use a sequential scheme.",§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-2
+08_manual-layout.webp,MSW-2.10-03,twoDirections,NA,NA,NA,NA,0 1 2,"For ordinal or classed numerical data increasing away from a critical midpoint, use a diverging scheme.",§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-3
+08_manual-layout.webp,MSW-2.10-04,nominalPalette,PASS,PASS,PASS,PASS,0 1 2,For unordered nominal classes use a qualitative colour scheme.,§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-4
+08_manual-layout.webp,MSW-2.10-05,orderedSpectrum,NA,NA,NA,NA,0 1 2,Avoid spectral schemes for ordered or numerical data unless greens are removed.,§2.10 Colour · pp. 42–43 · PDF 28 · Fig. 2.10-4
+08_manual-layout.webp,MSW-2.11-01,naturalTypeface,UNKNOWN,UNKNOWN,UNKNOWN,FLAG,0 1 2,Serif faces are recommended for natural features.,§2.11 Typography · pp. 44–45 · PDF 29
+08_manual-layout.webp,MSW-2.11-02,culturalTypeface,PASS,PASS,PASS,PASS,0 1 2,Sans serif faces are recommended for cultural features.,§2.11 Typography · pp. 44–45 · PDF 29
+08_manual-layout.webp,MSW-2.11-06,pointOrientation,PASS,PASS,PASS,PASS,0 1 2,Set point labels horizontally or along the graticule.,§2.11 Typography · pp. 44–45 · PDF 29
+08_manual-layout.webp,MSW-2.11-10,polygonOrientation,PASS,PASS,NA,PASS,0 1 2,"Label polygons horizontally or along the major axis, spacing characters to fill the area.",§2.11 Typography · pp. 44–45 · PDF 29
+08_manual-layout.webp,MSW-2.11-11,sizeBySpaceOnly,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 1 2,Avoid sizing labels to fit available space alone.,§2.11 Typography · pp. 44–45 · PDF 29
+08_manual-layout.webp,MSW-2.13-02,axisMatch,PASS,PASS,PASS,PASS,0 1 2,Match layout aspect to the dominant axis of the mapped geography.,§2.13 Layout & Visual Hierarchy · pp. 48–49 · PDF 31
+08_manual-layout.webp,MSW-2.15-01,zeroMissing,NA,NA,NA,NA,0 1 2,Differentiate missing data from measured zero.,§2.15 Missing Data & Representing Uncertainty · pp. 52–53 · PDF 33
+08_manual-layout.webp,MSW-2.15-02,olderMark,NA,NA,NA,NA,0 1 2,Mark locations mapped with older observations using a special symbol or footnote.,§2.15 Missing Data & Representing Uncertainty · pp. 52–53 · PDF 33
+08_manual-layout.webp,MSW-3.3-01,choroplethValues,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 1 2,Normalize absolute values to relative values on choropleth maps.,§3.3 Choropleth Maps · pp. 62–63 · PDF 38
+08_manual-layout.webp,MSW-3.3-02,choroplethProjection,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 1 2,Use an equal-area projection for choropleth maps.,§3.3 Choropleth Maps · pp. 62–63 · PDF 38
+08_manual-layout.webp,MSW-3.4-01,topSymbol,NA,NA,NA,NA,0 1 2,Place smaller overlapping proportional symbols above larger symbols.,§3.4 Proportional Symbol Maps · pp. 64–65 · PDF 39
+08_manual-layout.webp,MSW-3.4-02,overlapTreatment,NA,NA,NA,NA,0 1 2,Avoid using transparency and an outer stroke together to resolve proportional-symbol overlap.,§3.4 Proportional Symbol Maps · pp. 64–65 · PDF 39
+08_manual-layout.webp,MSW-3.6-01,sdgLegendContext,NA,NA,NA,NA,0 1 2,"State location, attribute and time in SDG legend titles instead of relying on the indicator number alone.",§3.6 Map Legends · pp. 68–69 · PDF 41
+08_manual-layout.webp,MSW-3.6-03,classedLegend,FLAG,PASS,FLAG,FLAG,0 1 2,Include every symbol of a classed thematic scheme in the legend.,§3.6 Map Legends · pp. 68–69 · PDF 41
+08_manual-layout.webp,MSW-3.6-05,nominalGaps,PASS,PASS,PASS,PASS,0 1 2,Leave gaps between nominal legend items to indicate discrete categories.,§3.6 Map Legends · pp. 68–69 · PDF 41
+08_manual-layout.webp,MSW-3.6-06,quantitativeGaps,NA,NA,NA,NA,0 1 2,"Avoid gaps between quantitative legend items, even for classed data.",§3.6 Map Legends · pp. 68–69 · PDF 41
+08_manual-layout.webp,MSW-3.6-07,verticalMinimum,NA,NA,NA,NA,0 1 2,Put the lowest quantitative value at the bottom of a vertical legend.,§3.6 Map Legends · pp. 68–69 · PDF 41
+08_manual-layout.webp,MSW-3.7-01,bivariateAxes,NA,NA,NA,NA,0 1 2,Show all bivariate symbol combinations using X and Y axes.,§3.7 Bivariate Maps · pp. 70–71 · PDF 42
+08_manual-layout.webp,MSW-3.8-01,cartogramInput,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 1 2,Use absolute values for bivariate cartograms in the visual normalization setting described.,§3.8 Cartograms · pp. 72–73 · PDF 43
+08_manual-layout.webp,MSW-3.11-02,barOrder,NA,NA,NA,NA,0 1 2,"Order indicator bars by value, ascending or descending, rather than alphabetically.",§3.11 Univariate Diagrams · pp. 78–79 · PDF 46
+08_manual-layout.webp,MSW-3.11-03,barView,NA,NA,NA,NA,0 1 2,Avoid three-dimensional bar charts.,§3.11 Univariate Diagrams · pp. 78–79 · PDF 46
+08_manual-layout.webp,MSW-3.12-01,exactShareTotal,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 1 2,Avoid pie charts whose shares do not total 100 percent.,§3.12 Comparative Diagrams · pp. 80–81 · PDF 47
+08_manual-layout.webp,MSW-3.12-02,pieView,NA,NA,NA,NA,0 1 2,Avoid three-dimensional pie charts.,§3.12 Comparative Diagrams · pp. 80–81 · PDF 47
+08_manual-layout.webp,MSW-4.2-02,machineReadable,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 1 2,Use concise machine-readable text to support screen readers and translation.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+08_manual-layout.webp,MSW-4.2-03,alternativeText,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 1 2,Provide alternative text descriptions.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+08_manual-layout.webp,MSW-4.2-04,videoCaptions,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 1 2,Provide captions for video.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+08_manual-layout.webp,MSW-4.2-07,figureGroundContrast,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 1 2,Use at least 4.5:1 contrast between figure and ground.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+08_manual-layout.webp,MSW-4.2-09,printTypePt,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 1 2,Use a minimum type size of 6 points in print.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+08_manual-layout.webp,MSW-4.2-10,screenTypePt,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 1 2,Use a minimum type size of 10 points on screen.,§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53
+08_manual-layout.webp,MSW-4.6-01,trackingCentre,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 1 2,"For mobile-first location-centred mapping, update the centre as the user moves.",§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+08_manual-layout.webp,MSW-4.6-02,forwardUp,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 1 2,Support rotation to a forward-up view on mobile.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+08_manual-layout.webp,MSW-4.6-07,touch,EXTERNAL,EXTERNAL,EXTERNAL,EXTERNAL,0 1 2,Support touch-based direct manipulation.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+08_manual-layout.webp,MSW-4.6-08,configRibbon,NA,NA,NA,NA,0 1 2,For one-handed interaction place configuration controls in a small bottom ribbon.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+08_manual-layout.webp,MSW-4.6-09,mobileDialog,NA,NA,NA,NA,0 1 2,"When bottom controls are activated, open a full-map dialog with advanced widgets.",§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+08_manual-layout.webp,MSW-4.6-10,contextControls,NA,NA,NA,NA,0 1 2,Keep context controls away from the bottom.,§4.6 Mobile Maps & Responsive Design · pp. 100–101 · PDF 57
+08_manual-layout.webp,MSW-4.8-02,temporalLegend,NA,NA,NA,NA,0 1 2,Use a temporal legend to relate display time to real time.,§4.8 Animation · pp. 104–105 · PDF 59
+08_manual-layout.webp,MSW-4.11-01,gutter,NA,NA,NA,NA,0 1 2,Centre the projection so that the atlas gutter crosses negative space.,§4.11 Atlases · pp. 110–111 · PDF 62
+08_manual-layout.webp,MSW-4.11-02,atlasGrid,NA,NA,NA,NA,0 1 2,Organize atlas spreads on a regular row or column grid.,§4.11 Atlases · pp. 110–111 · PDF 62

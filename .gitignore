@@ -1,6 +1,17 @@
 /*
 !/.gitignore
 !/index.html
+!/visual-variables.html
+!/book-rules.html
+!/lit/
+/lit/*
+!/lit/0[1-5]_*.png
+!/lit/08_manual-layout.webp
+!/book/
+/book/*
+!/book/votes.csv
+!/book/trials.csv
+!/book/rules.ttl
 !/style.css
 !/app.js
 !/results.js

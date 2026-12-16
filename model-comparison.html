@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Descriptive Knowledge · Model Comparison · CartoKnowledge</title>
+<link rel="stylesheet" href="model-comparison.css">
+</head>
+<body>
+<header>
+  <nav>
+    <a class="brand" href="index.html">← CartoKnowledge</a>
+    <a href="book-rules.html">Book Rules</a>
+  </nav>
+</header>
+<main>
+  <section class="intro">
+    <small>Descriptive Knowledge / Model Comparison · Six Maps</small>
+    <h1>Where do their<br><em>judgments differ?</em></h1>
+    <p class="lead">Compare Qwen 4 and DeepSeek V4.1 Flash on the same six maps. Each model saw each map three times; the same SHACL rules evaluate both sets of observations.</p>
+    <p class="method">Each row compares the same check item across both models. Different means the majority status or observed value differs; matching checks follow afterward. FLAG is a review signal, not by itself proof of a map defect.</p>
+    <label class="filter-label" for="displayMode">Display</label>
+    <select id="displayMode">
+      <option value="all" selected>Differences first, then matches (default)</option>
+      <option value="differences">Differences only</option>
+      <option value="flags">FLAGs only</option>
+    </select>
+    <p id="filterSummary" aria-live="polite"></p>
+  </section>
+  <div id="maps" aria-live="polite"></div>
+  <footer>CartoKnowledge · <a href="book-rules.html">Read the full 44-rule audit</a> · <a href="index.html">Back to home</a></footer>
+</main>
+<script src="model-comparison-data.js"></script>
+<script src="model-comparison.js"></script>
+</body>
+</html>

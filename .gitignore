@@ -3,6 +3,10 @@
 !/index.html
 !/visual-variables.html
 !/book-rules.html
+!/model-comparison.html
+!/model-comparison.css
+!/model-comparison.js
+!/model-comparison-data.js
 !/lit/
 /lit/*
 !/lit/0[1-5]_*.png
@@ -22,6 +26,9 @@
 !/pic/Ex0[1-8].png
 !/pic/bertin[12].png
 !/README.md
+!/frieda/
+/frieda/*
+!/frieda/model_comparison.py
 # Raw runs (requests, responses, local snapshots) and pilot scripts stay local.
 /runs/
 /.env*

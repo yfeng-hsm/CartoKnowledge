@@ -1,4 +1,4 @@
-const $=s=>document.querySelector(s), models=['Qwen 4'], methods=['A','B','C']
+const $=s=>document.querySelector(s), models=['Qwen 4','DeepSeek V4.1 Flash'], methods=['A','B','C']
 const [keys,...lines]=trialsCSV.split('\n').map(l=>l.split(','))
 const rows=lines.map(r=>Object.fromEntries(keys.map((k,i)=>[k,r[i]])))
 const titles=['Facilities','Facilities','Wheelchair access','Wheelchair access','Population','Population','Wind direction','Wind direction','Land value','Land value']
@@ -76,11 +76,14 @@ function draw(n){
  }).join('')+'<p>'+['Numbers inside bars count maps. Each bar spans ten maps.','Two identical complete sets of encodings must match the reference. Extra encodings count as errors.','Mean input plus output tokens across 30 calls, including truncated calls. Lower is better.','Mean elapsed time across 30 calls including local processing. Lower is better.'][n]+'</p>'
 }
 draw(0)
-$('#matrix').innerHTML='<table><thead><tr><th>Map</th><th colspan="3">Qwen 4</th></tr><tr><th>Truth</th>'+settings.map(s=>'<th>'+s.m+'</th>').join('')+'</tr></thead><tbody>'+ids.map((id,i)=>'<tr><th>'+id+' '+badge(set(id,settings[0])[0].truth)+'</th>'+stats.map((s,k)=>'<td><button class="c'+s.counts[i]+'" data-id="'+id+'" data-k="'+k+'">'+s.counts[i]+'/3</button></td>').join('')+'</tr>').join('')+'</tbody></table>'
+$('#matrix').innerHTML='<table><thead><tr><th>Map</th><th colspan="3">Qwen 4</th><th colspan="3">DeepSeek V4.1 Flash</th></tr><tr><th>Truth</th>'+settings.map(s=>'<th>'+s.m+'</th>').join('')+'</tr></thead><tbody>'+ids.map((id,i)=>'<tr><th>'+id+' '+badge(set(id,settings[0])[0].truth)+'</th>'+stats.map((s,k)=>'<td><button class="c'+s.counts[i]+'" data-id="'+id+'" data-k="'+k+'">'+s.counts[i]+'/3</button></td>').join('')+'</tr>').join('')+'</tbody></table>'
 const cases=[
  ['bertin1','Decision error','Two votes accepted shape for numerical land value even though the model identified the encoding correctly.'],
  ['Ex03','Scale error','All three calls treated accessibility as unordered categories. The reference ranks inaccessible, restricted and accessible.'],
- ['Ex04','Right vote, wrong graph','All three votes passed. Two graphs described nominal hues instead of ordered lightness, which also passes the whitelist.']]
+ ['Ex04','Right vote, wrong graph','All three votes passed. Two graphs described nominal hues instead of ordered lightness, which also passes the whitelist.'],
+ ['Ex03','Correct but unstable extraction','All three direct judgments were correct, while the extracted measurement level varied across calls.'],
+ ['Ex05','Rule application error','All three text-rule judgments passed a map whose hue encodes a quantitative population variable.'],
+ ['Ex03','One wrong SHACL vote','One extracted graph led to PASS, while two led to FAIL. Majority voting recovered the correct decision.']]
 $('#examples').innerHTML=cases.map(([id,title,body],k)=>'<article><small>'+settings[k].name+' / '+settings[k].m+'</small><h3>'+title+'</h3><p>'+body+'</p><button data-id="'+id+'" data-k="'+k+'">Inspect '+id+' ↗</button></article>').join('')
 function inspect(id,k){
  const r=set(id,settings[0])[0]
@@ -97,4 +100,4 @@ document.addEventListener('click',e=>{
  if(b.dataset.id)inspect(b.dataset.id,Number(b.dataset.k||0))
  if(b.dataset.metric!==undefined)draw(+b.dataset.metric)
 })
-$('#export').href=URL.createObjectURL(new Blob([trialsCSV.replace('model_id','model').replace(/^0,/gm,'Qwen 4,')],{type:'text/csv'}))
+$('#export').href=URL.createObjectURL(new Blob([trialsCSV.replace('model_id','model').replace(/^0,/gm,'Qwen 4,').replace(/^1,/gm,'DeepSeek V4.1 Flash,')],{type:'text/csv'}))

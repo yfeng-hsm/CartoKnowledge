@@ -4,7 +4,7 @@
 <main>
 <section id="knowledge"><small>01 / Knowledge &nbsp; · &nbsp; Cartography experiment</small>
 <h1>Check Cartographic<br><em>Knowledge</em></h1>
-<p class="lead">Ten maps, one vision-language model and three ways to check whether a symbol fits the data it represents.</p>
+<p class="lead">Ten maps, two vision-language models and three ways to check whether a symbol fits the data it represents.</p>
 <p>We selected six of Bertin’s visual variables from Figure 1 of the UCGIS <a href="https://gistbok-topics.ucgis.org/CV-03-008">GIS&amp;T Body of Knowledge, CV-03-008</a>. Filter the graph by geometry to explore the combinations used in this experiment.</p>
 <div class="compat">
 <h3>Cartographic Compatibility Graph</h3>
@@ -30,9 +30,9 @@
 <p>Three rounds per map and method. Two matching PASS or FAIL votes decide the outcome. An unresolved vote still counts in the denominator.</p>
 <div id="tabs"></div><div id="chart" aria-live="polite"></div>
 <h3>Every vote, by map</h3><p>Each cell counts correct decisions out of three. Select a cell to inspect the individual calls. A missing answer never counts as a correct decision.</p><div class="scroll" id="matrix"></div>
-<p class="note">Qwen 4 had two malformed JSON responses.</p>
-<a id="export" download="cartoknowledge-90.csv">Download 90 trials ↓</a></section>
-<section id="cases"><small>05 / Error analysis</small><h2>Where things went wrong</h2><p>One example per setting. A correct decision can hide an extraction error, and an unfinished response leaves no judgment to check.</p><div id="examples" class="three"></div></section>
+<p class="note">Qwen 4 had two malformed JSON responses. DeepSeek returned 90 complete responses. The models ran on different infrastructure and token budgets, so token counts and elapsed time describe these deployments.</p>
+<a id="export" download="cartoknowledge-180.csv">Download 180 trials ↓</a></section>
+<section id="cases"><small>05 / Error analysis</small><h2>Where things went wrong</h2><p>One case per model and method. A correct decision can still conceal an inaccurate extraction.</p><div id="examples" class="three"></div></section>
 <footer>CartoKnowledge · Exploratory study on ten maps · <a href="#knowledge">Back to top ↑</a></footer>
 </main><dialog><form method="dialog"><button aria-label="Close">×</button></form><div id="detail"></div></dialog>
 <script src="results.js"></script><script src="app.js"></script></body></html>

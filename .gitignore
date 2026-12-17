@@ -12,7 +12,11 @@
 !/rule-knowledge-graph.html
 !/vh-results.html
 !/vh-results-data.js
+!/vh-results-v1-data.js
+!/vh-results-v2-data.js
 !/vh_evaluate.py
+!/vh_evaluate_v2.py
+!/vh_evaluate_v3.py
 !/vh_report.py
 !/pic_vh/
 /pic_vh/*

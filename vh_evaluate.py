@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent
 IMAGES = [ROOT / "pic_vh" / name for name in ("navigation.png", "simple.png", "building.png")]
 MODEL = "qwen4:latest"
 URL = "https://i3admins-mac-studio.tail0cf5a7.ts.net/api/chat/completions"
+VERSION = "v1"
 STATUSES = {"PASS", "FAIL", "NA", "UNKNOWN"}
 ITEMS = [
     ("VH-01", "Purpose-aligned emphasis", "The most visually prominent mapped content matches the map's stated or clearly identifiable main subject. FAIL only when a supporting feature dominates while the main subject is subordinate; UNKNOWN if the subject cannot be established."),
@@ -110,7 +111,7 @@ def summarize(run, manifest):
 def main():
     if not all(path.exists() for path in IMAGES):
         raise SystemExit("Missing pic_vh image")
-    run = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "runs" / ("vh_qwen4_" + str(time.time_ns()))
+    run = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "runs" / ("vh_qwen4_" + VERSION + "_" + str(time.time_ns()))
     if run.exists():
         manifest = json.loads((run / "manifest.json").read_text())
         if manifest["image_hashes"] != {p.name: sha256(p) for p in IMAGES}:
@@ -122,7 +123,7 @@ def main():
         jobs = [{"round": round_no, "image": image.name} for round_no in range(1, 4)
                 for image in rng.sample(IMAGES, len(IMAGES))]
         prompt = PROMPT.format(items="\n".join(f"{rid} {name}: {rule}" for rid, name, rule in ITEMS))
-        manifest = {"model": MODEL, "endpoint": URL, "temperature": 0, "max_tokens": 8192,
+        manifest = {"model": MODEL, "version": VERSION, "endpoint": URL, "temperature": 0, "max_tokens": 8192,
                     "web_search": False, "rounds": 3, "seed": seed, "jobs": jobs,
                     "image_hashes": {p.name: sha256(p) for p in IMAGES}, "items": ITEMS,
                     "prompt": prompt, "script_sha256": sha256(Path(__file__))}

@@ -7,6 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 run = Path(sys.argv[1]) if len(sys.argv) > 1 else sorted((ROOT / "runs").glob("vh_qwen4_*"))[-1]
+version = sys.argv[2] if len(sys.argv) > 2 else "v3"
 manifest = json.loads((run / "manifest.json").read_text())
 summary = json.loads((run / "summary.json").read_text())
 trials = []
@@ -23,7 +24,7 @@ for index, job in enumerate(manifest["jobs"]):
         "parsed": parsed,
     })
 data = {
-    "model": manifest["model"], "endpoint": manifest["endpoint"],
+    "version": version, "model": manifest["model"], "endpoint": manifest["endpoint"],
     "temperature": manifest["temperature"], "max_tokens": manifest["max_tokens"],
     "web_search": manifest["web_search"], "rounds": manifest["rounds"],
     "seed": manifest["seed"], "image_hashes": manifest["image_hashes"],
@@ -34,6 +35,7 @@ data = {
                 "usage_total": {key: summary["usage_total"].get(key) for key in ("input_tokens", "output_tokens", "total_tokens")},
                 "items": summary["items"], "ground_truth": None, "accuracy": None},
 }
-output = ROOT / "vh-results-data.js"
-output.write_text("window.vhData = " + json.dumps(data, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
+output = ROOT / ("vh-results-data.js" if version == "v3" else "vh-results-" + version + "-data.js")
+variable = "vhData" if version == "v3" else "vh" + version.upper()
+output.write_text("window." + variable + " = " + json.dumps(data, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
 print(output, output.stat().st_size)

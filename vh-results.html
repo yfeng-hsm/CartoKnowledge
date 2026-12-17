@@ -13,21 +13,28 @@
 <main>
 <h1>Can Qwen 4 check visual hierarchy?</h1>
 <p class="lead">Five checkable VH items, three maps, three independent calls per map. Each item receives one judgement; source statements in the <a href="rule-knowledge-graph.html">knowledge graph</a> support the item and are not separate votes.</p>
+<p class="note" style="margin-top:12px">Prompt version: <a href="?version=v1">v1 · short items</a> · <a href="?version=v2">v2 · support synthesis</a> · <a href="?version=v3">v3 · expanded checks</a> (current)</p>
 <div class="stats" id="stats"></div>
 <section class="panel"><h2>Method and limits</h2><p>Images were presented in a randomized order in each round. Qwen 4 received the same five-item prompt and one image per call. Web search and tools were disabled. PASS, FAIL, NA, and UNKNOWN are kept distinct. Majority vote requires at least two of three matching statuses. There is no independent ground truth for these three images, so this page reports agreement and token use, not accuracy.</p><div id="method" class="muted" style="margin-top:10px"></div></section>
-<section class="panel"><h2>What changed between rounds?</h2><p>The simple line map lacks a stated subject, so all three calls returned UNKNOWN for VH-01 and VH-05. The navigation map was stable except for VH-03: one call treated web-map controls as inapplicable layout elements. The labeled-location map split on VH-01 and VH-02 because one call required a title or legend before identifying the red points as a thematic layer. No call returned FAIL; that does not establish that the designs are correct.</p></section>
+<section class="panel"><h2>What changed with the prompt?</h2><p id="finding"></p><div class="table-wrap" style="margin-top:14px"><table id="comparison"></table></div></section>
 <div id="maps"></div>
 <section class="panel"><h2>Prompt and check definitions</h2><p class="note">The exact prompt used for all nine calls is below. Scroll inside the box to read it.</p><details open><summary>Full prompt</summary><div class="body"><pre id="prompt"></pre></div></details><div id="rules"></div></section>
 <section class="panel"><h2>Traceability</h2><p class="note">Each map card lists the three rounds, their individual evidence, full model reply, token usage, and the image SHA-256. The raw API requests with embedded image data and authorization stay outside this website.</p><div id="trace"></div></section>
 <div class="spacer"></div>
 </main>
+<script src="vh-results-v1-data.js"></script>
+<script src="vh-results-v2-data.js"></script>
 <script src="vh-results-data.js"></script>
 <script>
 (()=>{
-const d=window.vhData,byId=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),badge=s=>`<span class="badge ${esc(s)}">${esc(s)}</span>`,fmt=n=>typeof n==='number'?(n/1000).toFixed(1)+'k':'—';
+const versions={v1:window.vhV1,v2:window.vhV2,v3:window.vhData},selected=new URLSearchParams(location.search).get('version'),version=versions[selected]?selected:'v3',d=versions[version],byId=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),badge=s=>`<span class="badge ${esc(s)}">${esc(s)}</span>`,fmt=n=>typeof n==='number'?(n/1000).toFixed(1)+'k':'—';
 const names={"navigation.png":"Navigation route","simple.png":"Simple line map","building.png":"Labeled locations"};
 const order=['navigation.png','simple.png','building.png'];
-byId('stats').innerHTML=`<span>${esc(d.model)}</span><span>${d.summary.completed_calls}/${d.summary.planned_calls} calls</span><span>3 rounds × 3 maps</span><span>5 check items</span><span>${fmt(d.summary.usage_total.total_tokens)} total tokens</span><span>No ground truth</span>`;
+byId('stats').innerHTML=`<span>${esc(d.model)}</span><span>Prompt ${version}</span><span>${d.summary.completed_calls}/${d.summary.planned_calls} calls</span><span>3 rounds × 3 maps</span><span>5 check items</span><span>${fmt(d.summary.usage_total.total_tokens)} total tokens</span><span>No ground truth</span>`;
+const notes={v1:'The short items produced no FAIL. The labeled-location map split on VH-01 and VH-02; the simple line map remained largely UNKNOWN or NA.',v2:'Explicit basemap cues found the building problem in all three calls, but one call invented a thematic subject in the simple reference map and one flagged the navigation basemap. More FAIL did not automatically mean better evaluation.',v3:'Expanded applicability and figure–ground criteria found the building basemap competition in all three calls. The simple line map was NA for VH-02 in all three; the navigation route was PASS for VH-02 in all three. VH-05 on the simple map still split between NA and PASS over the small panel label.'};
+byId('finding').textContent=notes[version];
+const vote=(dataset,image,id)=>dataset.summary.items.find(x=>x.image===image&&x.id===id);
+byId('comparison').innerHTML='<thead><tr><th>Prompt</th><th>Building VH-02</th><th>Navigation VH-02</th><th>Simple VH-02</th><th>Total tokens</th></tr></thead><tbody>'+Object.entries(versions).map(([v,x])=>`<tr><td><a href="?version=${v}">${v}</a></td>${['building.png','navigation.png','simple.png'].map(image=>{const r=vote(x,image,'VH-02');return `<td>${badge(r.vote)} <span class="muted">${r.agreement}/3</span></td>`}).join('')}<td>${fmt(x.summary.usage_total.total_tokens)}</td></tr>`).join('')+'</tbody>';
 byId('method').textContent=`Model: ${d.model} · temperature ${d.temperature} · max output tokens ${d.max_tokens} · web search ${d.web_search?'on':'off'} · randomized seed ${d.seed}`;
 byId('prompt').textContent=d.prompt;
 byId('rules').innerHTML=d.items.map(x=>`<div class="rule"><strong>${esc(x[0])} · ${esc(x[1])}</strong><div>${esc(x[2])}</div></div>`).join('');

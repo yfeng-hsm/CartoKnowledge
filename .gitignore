@@ -8,6 +8,9 @@
 !/model-comparison.css
 !/model-comparison.js
 !/model-comparison-data.js
+!/rule-candidates.html
+!/rule-knowledge-graph.html
+!/build_rule_graph.py
 !/lit/
 /lit/*
 !/lit/0[1-5]_*.png
@@ -17,6 +20,7 @@
 !/book/votes.csv
 !/book/trials.csv
 !/book/rules.ttl
+!/book/rule-graph-data.js
 !/style.css
 !/app.js
 !/results.js

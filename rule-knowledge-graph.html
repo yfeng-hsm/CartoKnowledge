@@ -8,16 +8,16 @@
 </style>
 </head>
 <body><header><a href="index.html">◈ CartoKnowledge</a><span class="eyebrow">Knowledge graph / rule inventory</span></header>
-<main><h1>Selected cartographic rule knowledge graph</h1><p class="lead">A navigable hierarchy of the current 44 MSW rules, eleven MSW candidates, and three cross-source visual hierarchy candidates. This is a selected inventory, not a complete extraction of any source. Layout and visual hierarchy are shown as separate concepts within MSW §2.13. Click a node to inspect its statement and source wording.</p>
+<main><h1>Selected cartographic rule knowledge graph</h1><p class="lead">A navigable hierarchy of the current 44 MSW rules, eleven MSW candidates, and three cross-source visual hierarchy candidates. This is a selected inventory, not a complete extraction of any source. The visual hierarchy concept combines statements from MSW, GISTBoK, and Esri while preserving each statement’s source in its detail panel.</p>
 <div class="stats"><span>MSW + GISTBoK + Esri</span><span>3 MSW chapters</span><span id="section-count">17 source sections</span><span>44 current rules</span><span>14 shown candidates</span></div>
 <div class="legend"><span><i class="dot current"></i>Current SHACL rule</span><span><i class="dot candidate"></i>Candidate · not in the experiment</span><a href="rule-candidates.html#hierarchy-framework">Cross-source visual hierarchy framework ↗</a></div>
-<p class="hint">The new GISTBoK and Esri visual hierarchy nodes are at the top of the graph. Scroll inside the graph to reach every rule. Links show source organization, not logical entailment.</p>
+<p class="hint"><button id="jump-hierarchy" type="button" style="border:1px solid #79bb8f;border-radius:6px;background:#e2f4e7;color:#173b3c;padding:6px 10px;margin-right:8px;font-weight:700;cursor:pointer">Jump to Visual hierarchy ↓</button> Compare MSW, GISTBoK, and Esri statements in one concept group. Links show grouping, not logical entailment.</p>
 <div class="layout"><div class="graph-wrap"><svg id="graph" role="img" aria-label="Hierarchy of 58 selected cartographic rules and candidates by source and concept"></svg></div><aside class="detail" id="detail" aria-live="polite"><span class="eyebrow">Select a rule node</span><h2>Explore the graph</h2><p>Click a blue or green rule to read its name, statement, source wording, and source location.</p></aside></div></main>
 <script src="book/rule-graph-data.js"></script>
 <script>
 (()=>{
 const {rules,sections}=window.ruleGraphData,svg=document.getElementById('graph'),detail=document.getElementById('detail');
-const NS='http://www.w3.org/2000/svg',chapterNames={'2':'Map design considerations','3':'Thematic maps & diagrams','4':'Map use environments','X':'GISTBoK + Esri'};
+const NS='http://www.w3.org/2000/svg',chapterNames={'2':'Map design considerations','3':'Thematic maps & diagrams','4':'Map use environments'};
 const crossRules=[
  {id:'GIST-02',name:'Basemap does not dominate',statement:'Supporting basemap symbols should not draw more attention than the map’s subject, even when they follow a standard style.',original:'...emphasizing unimportant information',source:'GISTBoK · Visual Hierarchy and Layout · §2.4 · Tait (2018)',note:'Thematic-map check; refinement of CAND-09/10 and CDC-01, not another independent vote.',status:'candidate',url:'rule-candidates.html#candidate-21'},
  {id:'GIST-03',name:'Layout–hierarchy interaction',statement:'Check whether layout cues compete with the intended visual hierarchy of mapped content.',original:'competing visual cues between layout and visual hierarchy',source:'GISTBoK · Visual Hierarchy and Layout · §2.2 · Tait (2018)',note:'Descriptive whole-image check; record the conflicting elements and visual evidence.',status:'candidate',url:'rule-candidates.html#candidate-22'},
@@ -26,14 +26,13 @@ const crossRules=[
 const layoutIds=new Set(['MSW-2.13-02','CAND-02','CAND-06','CAND-07','CAND-08']);
 const groups=Object.entries(sections).filter(([id])=>rules.some(r=>r.section===id)).flatMap(([id,name])=>id==='2.13'?
   [{id:'2.13-layout',name:'Layout & explanation',items:rules.filter(r=>r.section===id&&layoutIds.has(r.id))},
-   {id:'2.13-hierarchy',name:'Visual hierarchy',items:rules.filter(r=>r.section===id&&!layoutIds.has(r.id))}]:
+   {id:'2.13-hierarchy',name:'Visual hierarchy',items:rules.filter(r=>r.section===id&&!layoutIds.has(r.id)).concat(crossRules)}]:
   [{id,name,items:rules.filter(r=>r.section===id)}]);
-groups.unshift({id:'X.1',name:'Visual hierarchy',items:crossRules});
 document.getElementById('section-count').textContent=Object.keys(sections).length+' source sections';
 let y=38;const gap=9,row=38,sectionGap=22;
-for(const g of groups){g.items.forEach(r=>{r.y=y;y+=row+gap});g.y=(g.items[0].y+g.items.at(-1).y)/2;y+=sectionGap}
-const chapters=['X','2','3','4'].map(id=>{const gs=groups.filter(g=>g.id.startsWith(id+'.'));return{id,name:chapterNames[id],y:(gs[0].y+gs.at(-1).y)/2}});
-const rootY=(chapters[0].y+chapters.at(-1).y)/2;
+for(const g of groups){g.items.forEach(r=>{r.y=y;y+=row+gap});g.y=(g.items[0].y+g.items[g.items.length-1].y)/2;y+=sectionGap}
+const chapters=['2','3','4'].map(id=>{const gs=groups.filter(g=>g.id.startsWith(id+'.'));return{id,name:chapterNames[id],y:(gs[0].y+gs[gs.length-1].y)/2}});
+const rootY=(chapters[0].y+chapters[chapters.length-1].y)/2;
 svg.setAttribute('viewBox',`0 0 1180 ${y+20}`);svg.setAttribute('height',y+20);
 function el(tag,attrs={},parent=svg){const n=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);parent.append(n);return n}
 function line(x1,y1,x2,y2,kind=''){el('path',{class:'link '+kind,d:`M${x1} ${y1} C${(x1+x2)/2} ${y1},${(x1+x2)/2} ${y2},${x2} ${y2}`})}
@@ -42,8 +41,9 @@ function select(g,item){svg.querySelectorAll('.selected').forEach(n=>n.classList
 for(const c of chapters)line(188,rootY,235,c.y);
 for(const g of groups){const c=chapters.find(c=>g.id.startsWith(c.id+'.'));line(417,c.y,465,g.y);for(const r of g.items)line(736,g.y,797,r.y,r.status)}
 node(22,rootY,166,66,'Cartographic','knowledge','root',null);
-for(const c of chapters)node(235,c.y,182,58,c.id==='X'?'Other sources':'Chapter '+c.id,c.name,'chapter',null);
-for(const g of groups)node(465,g.y,271,48,g.id==='X.1'?'Visual hierarchy':('§'+g.id.split('-')[0]+' '+g.name),g.items.length+' '+(g.id==='X.1'?'candidates':'rules'),'section',null);
+for(const c of chapters)node(235,c.y,182,58,c.id==='2'?'Map design':'Chapter '+c.id,c.id==='2'?'MSW ch. 2 + sources':c.name,'chapter',null);
+for(const g of groups)node(465,g.y,271,48,g.id==='2.13-hierarchy'?'Visual hierarchy':'§'+g.id.split('-')[0]+' '+g.name,g.id==='2.13-hierarchy'?'MSW · GISTBoK · Esri':g.items.length+' rules','section',null);
 for(const g of groups)for(const r of g.items)node(797,r.y,356,38,r.name,r.id,r.status+' rule',r);
+document.getElementById('jump-hierarchy').addEventListener('click',()=>{const g=groups.find(g=>g.id==='2.13-hierarchy');svg.parentElement.scrollTop=Math.max(0,g.items[0].y-80)});
 })();
 </script></body></html>

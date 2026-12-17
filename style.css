@@ -16,12 +16,11 @@ button{border:none;background:none;font:inherit;padding:0}#gallery{grid-template
 #graph{position:relative;width:720px;margin:20px auto}
 #graph>svg{display:block;width:100%}
 .node,.tier{position:absolute;transform:translateX(-50%);text-align:center}
-.tier{left:50%;background:#fffffff2;font-weight:700;font-size:19px;padding:1px 14px;border-radius:10px}
+.tier{left:50%;background:#fff;font-weight:700;font-size:19px;padding:4px 20px;border-radius:10px;z-index:2}
 .node{display:grid;justify-items:center;align-content:center;height:100px;border:1.6px solid var(--ink);border-radius:13px;background:color-mix(in srgb,var(--ink) 9%,white);font-size:19px}
 .node svg{color:var(--ink)}
 .node:has(.symbols){height:106px;font-size:16px}
 .node:empty{display:none}
-#graph .node:nth-last-child(-n+4){height:64px;font-size:18px}
 .node .symbols{gap:7px;margin:0;height:52px}
 .node i{background-color:#5284b7}
 .node .v2 i:nth-child(2){background:#de6370}
@@ -40,3 +39,4 @@ button{border:none;background:none;font:inherit;padding:0}#gallery{grid-template
 @media(max-width:675px){#graph{zoom:.64}}
 @media(max-width:540px){#graph{zoom:.56}}
 @media(max-width:470px){#graph{zoom:.45}#filters button,#promptBtns button{padding:7px 10px}}
+.track span{overflow:hidden;white-space:nowrap}

@@ -74,7 +74,7 @@ function draw(n){
  const max=n<2?100:Math.max(...values)
  $('#chart').innerHTML=(n===0?'<div class="legend"><i></i>3/3 correct <i></i>2/3 correct <i></i>0–1/3 correct</div>':'')+settings.map((s,i)=>{
  const full=stats[i].counts.filter(c=>c===3).length, total=values[i], part=total/10-full
- const bar=(w,t)=>'<span style="width:'+w+'%">'+t+'</span>'
+ const bar=(w,t)=>'<span style="width:'+w+'%">'+(typeof t==='number'?(Number.isInteger(t)?t:t.toFixed(1)):t)+'</span>'
  return (s.m==='A'?'<h3>'+s.name+'</h3>':'')+'<div class="row"><label>'+['A · VLM','B · Text','C · SHACL'][i%3]+'</label><div class="track">'+(n===0?bar(full*12,full||'')+bar(part*12,part||''):bar(total/max*100,''))+'</div><output>'+total.toFixed(n===2?1:n===3?2:0)+(n<2?'%':n===3?' s':'')+'</output></div>'
  }).join('')+'<p>'+['Numbers inside bars count maps. Each bar spans eight maps.','Two identical complete sets of encodings must match the reference. Extra encodings count as errors.','Mean input plus output tokens across 24 calls. Lower is better.','Mean elapsed time across 24 calls. Lower is better.'][n]+'</p>'
 }

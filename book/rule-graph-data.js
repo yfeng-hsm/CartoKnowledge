@@ -464,6 +464,66 @@ window.ruleGraphData = {
       "source": "§4.2 Accessibility & Visual Impairment · pp. 92–93 · PDF 53",
       "note": "Image screening followed by simulation or human review.",
       "status": "candidate"
+    },
+    {
+      "id": "CAND-06",
+      "name": "Map prominence",
+      "section": "2.13",
+      "statement": "For a conventional static layout, give the map enough space and place it near the optical centre.",
+      "original": "In traditional cartographic design, the map is placed as large as possible in the optical centre of the layout to optimize the provided detail.",
+      "source": "§2.13 Layout & Visual Hierarchy · pp. 48–49 · PDF 31",
+      "note": "Descriptive candidate; traditional static layouts only.",
+      "status": "candidate"
+    },
+    {
+      "id": "CAND-07",
+      "name": "Use negative space",
+      "section": "2.13",
+      "statement": "Place supporting elements in the negative space created by the mapped area where possible.",
+      "original": "Other map elements then are placed in the negative space created by the shape of the mapped area (e.g., to the bottom-left in Figure 2.13-1), rather than shrinking or offsetting the map to free space for other elements.",
+      "source": "§2.13 Layout & Visual Hierarchy · pp. 48–49 · PDF 31",
+      "note": "Descriptive candidate; compare map space and supporting elements.",
+      "status": "candidate"
+    },
+    {
+      "id": "CAND-08",
+      "name": "Balanced spacing",
+      "section": "2.13",
+      "statement": "Keep negative space between map elements balanced and consistent.",
+      "original": "Typically, neatlines that separate map elements into different frames are not needed if the amount of negative space between map elements remains consistent, resulting in a more aesthetically-pleasing, fluid layout.",
+      "source": "§2.13 Layout & Visual Hierarchy · pp. 48–49 · PDF 31",
+      "note": "Descriptive candidate; the book does not prohibit neatlines.",
+      "status": "candidate"
+    },
+    {
+      "id": "CAND-09",
+      "name": "Figure–ground hierarchy",
+      "section": "2.13",
+      "statement": "Let important map features rise to the foreground while supporting features recede.",
+      "original": "Specifically, the most important map features should rise to the foreground, described as the figure in the visual hierarchy, while increasingly less important map features should recede to the background, or ground.",
+      "source": "§2.13 Layout & Visual Hierarchy · pp. 48–49 · PDF 31",
+      "note": "Descriptive candidate; requires the map's topic or purpose.",
+      "status": "candidate"
+    },
+    {
+      "id": "CAND-10",
+      "name": "Hierarchy follows meaning",
+      "section": "2.13",
+      "statement": "Match visual emphasis to the intellectual importance of map features.",
+      "original": "Thus, it is useful first to rank all map features and map elements into an intellectual hierarchy of importance and then establish figure-ground relationships among map features and elements based on the intellectual hierarchy.",
+      "source": "§2.13 Layout & Visual Hierarchy · pp. 48–49 · PDF 31",
+      "note": "Related to CAND-09; treat as one evaluation family to avoid duplicate scoring.",
+      "status": "candidate"
+    },
+    {
+      "id": "CAND-11",
+      "name": "Annotation emphasis",
+      "section": "2.13",
+      "statement": "Use labels or annotations when they help highlight important map features.",
+      "original": "Labels and annotations often are added at the top of the visual hierarchy to further accent the most important features in the map.",
+      "source": "§2.13 Layout & Visual Hierarchy · pp. 48–49 · PDF 31",
+      "note": "Optional design technique, not a requirement for every map.",
+      "status": "candidate"
     }
   ]
 };

@@ -37,7 +37,6 @@ ex:MapEncodingShape
             ex:Nominal
             ex:Ordinal
             ex:Quantitative
-            ex:Cyclic
         ) ;
     ] ;
 

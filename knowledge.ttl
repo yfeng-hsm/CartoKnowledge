@@ -37,15 +37,6 @@ ex:Shape a ex:VisualVariable .
 ex:Nominal a ex:DataLevel .
 ex:Ordinal a ex:DataLevel .
 ex:Quantitative a ex:DataLevel .
-ex:Cyclic a ex:DataLevel ;
-    rdfs:comment "In this experiment, directional wind data at point stations, including compass sectors and bearings." .
-
-ex:P08 a ex:Compatibility ;
-    ex:geometry ex:Point ;
-    ex:visualVariable ex:Orientation ;
-    ex:dataLevel ex:Cyclic ;
-    rdfs:comment "Task-specific criterion for reading wind direction directly from symbol orientation. Not a universal restriction on cyclic colour scales." .
-
 # =========================
 # POINT: 7 combinations
 # =========================

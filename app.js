@@ -1,22 +1,24 @@
 const $=s=>document.querySelector(s), models=['Qwen 4','DeepSeek V4.1 Flash'], methods=['A','B','C']
 const [keys,...lines]=trialsCSV.split('\n').map(l=>l.split(','))
-const rows=lines.map(r=>Object.fromEntries(keys.map((k,i)=>[k,r[i]])))
-const titles=['Facilities','Facilities','Wheelchair access','Wheelchair access','Population','Population','Wind direction','Wind direction','Land value','Land value']
+const keepLine=r=>!['Ex07','Ex08'].includes(r[1])&&!r[6].includes('Cyclic')
+const filteredCSV=[keys,...lines.filter(keepLine)].map(r=>r.join(',')).join('\n')
+const rows=lines.filter(keepLine).map(r=>Object.fromEntries(keys.map((k,i)=>[k,r[i]])))
+const titles=['Facilities','Facilities','Wheelchair access','Wheelchair access','Population','Population','Land value','Land value']
 const ids=[...new Set(rows.map(r=>r.map))], settings=models.flatMap((name,i)=>methods.map(m=>({name,m,i})))
 const set=(id,s)=>rows.filter(r=>r.map===id&&r.model_id==s.i&&r.method===s.m)
 const count=g=>g.filter(r=>r.truth===r.decision).length
 const vote=a=>a.find(v=>v&&a.filter(x=>x===v).length>=2)||'UNKNOWN'
 const stats=settings.map(s=>{
  const groups=ids.map(id=>set(id,s)),all=groups.flat()
- return {groups,counts:groups.map(count),triple:groups.filter(g=>vote(g.map(r=>r.observed.split(' | ').sort().join(' | ')))===g[0].reference).length*10,
- tokens:all.reduce((a,r)=>a+Number(r.input)+Number(r.output),0)/30,time:all.reduce((a,r)=>a+Number(r.seconds),0)/30}
+ return {groups,counts:groups.map(count),triple:groups.filter(g=>vote(g.map(r=>r.observed.split(' | ').sort().join(' | ')))===g[0].reference).length*12,
+ tokens:all.reduce((a,r)=>a+Number(r.input)+Number(r.output),0)/24,time:all.reduce((a,r)=>a+Number(r.seconds),0)/24}
 })
 const geometries=['Point','Line','Area'], variables=['Size','Value','Texture','Hue','Orientation','Shape']
-const levels=['Nominal','Ordinal','Quantitative','Cyclic'], colors=['#7954d8','#178373','#cf6811','#246fc6']
-const patterns=[[0,1],[0,2],[1,1],[2,1],[3,0],[4,0],[5,0],[4,3]]
+const levels=['Nominal','Ordinal','Quantitative'], colors=['#7954d8','#178373','#cf6811']
+const patterns=[[0,1],[0,2],[1,1],[2,1],[3,0],[4,0],[5,0]]
 function graph(filter){
  const active=geometries.filter(g=>filter==='All'||filter===g)
- const wind=active.includes('Point'), pairs=patterns.slice(0,wind?8:7)
+ const pairs=patterns
  const curve=(x,y,X,Y,color,width)=>'<path d="M'+x+' '+y+' C'+x+' '+(y+Y)/2+' '+X+' '+(y+Y)/2+' '+X+' '+Y+'" fill="none" stroke="'+color+'" stroke-width="'+width+'"/>'
  const top=geometries.map((g,i)=>active.includes(g)?variables.map((_,j)=>curve(120+i*240,144,60+j*120,254,'#bec9d5',1.6)).join(''):'').join('')
  const bottom=pairs.map(([v,l])=>curve(60+120*v,360,90+l*180,526,colors[l],3)).join('')
@@ -26,10 +28,10 @@ function graph(filter){
  ['Geometry type','Visual variable','Data level'].map((t,i)=>'<div class="tier" style="top:'+ [0,188,473][i]+'px">'+t+'</div>').join('')+
  geometries.map((g,i)=>node(120+i*240,44,206,g,'<svg width="64" height="36" fill="currentColor" aria-hidden="true">'+icons[i]+'</svg>','#52657d',active.includes(g))).join('')+
  variables.map((v,i)=>node(60+i*120,254,112,v,'<div class="symbols v'+[0,3,5,2,4,1][i]+'"><i></i><i></i><i></i></div>','#376fa6')).join('')+
- levels.map((l,i)=>node(90+i*180,526,168,l,'',colors[i],i!==3||wind)).join('')
+ levels.map((l,i)=>node(90+i*180,526,168,l,'',colors[i],true)).join('')
  $('#filters').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===filter))
- $('#counts').innerHTML='<div>Suitable combinations<output>'+(7*active.length+Number(wind))+'</output></div><div>Variable–level patterns<output>'+pairs.length+'</output></div>'
- $('#wind').textContent=wind?'P08 · The blue Orientation → Cyclic link applies only to wind direction at point stations.':'P08 applies only to points. No cyclic encoding is defined for this geometry.'
+ $('#counts').innerHTML='<div>Suitable combinations<output>'+(7*active.length)+'</output></div><div>Variable–level patterns<output>'+pairs.length+'</output></div>'
+ $('#wind').textContent='Cyclic data are excluded from this experiment.'
 }
 for(const name of ['All',...geometries]){
  const button=document.createElement('button')
@@ -38,7 +40,8 @@ for(const name of ['All',...geometries]){
  $('#filters').append(button)
 }
 graph('All')
-const prompts={"A": "Inspect only thematic encodings in this map. Ignore decoration and reference features.\nIdentify geometry (Point locations, Line linear features, Area regions), visualVariable\n(Size symbol dimensions, Value lightness, Texture pattern density, ColourHue hue,\nOrientation direction, Shape symbol form), dataLevel (Nominal unordered categories,\nOrdinal ordered categories, Quantitative numerical magnitudes, Cyclic wind directions).\nFor this experiment classify wind direction at point stations as Cyclic, including\ncompass sectors and degree bearings. Wind speed is a separate quantity.\nUse legend and labels to determine data level independently of symbol appearance.\nReport actual encodings even if unusual. Use Unknown for missing evidence.\nReturn JSON only with encodings array of objects containing geometry, visualVariable,\ndataLevel and concise evidence. Use only the first word of each listed choice as its JSON value, without examples. Do not copy descriptions.\nEvaluate compatibility of each encoding. Include top-level explanation and overall_result\nPASS if all appropriate, FAIL if any inappropriate, UNKNOWN if insufficient evidence.", "B": "Inspect only thematic encodings in this map. Ignore decoration and reference features.\nIdentify geometry (Point locations, Line linear features, Area regions), visualVariable\n(Size symbol dimensions, Value lightness, Texture pattern density, ColourHue hue,\nOrientation direction, Shape symbol form), dataLevel (Nominal unordered categories,\nOrdinal ordered categories, Quantitative numerical magnitudes, Cyclic wind directions).\nFor this experiment classify wind direction at point stations as Cyclic, including\ncompass sectors and degree bearings. Wind speed is a separate quantity.\nUse legend and labels to determine data level independently of symbol appearance.\nReport actual encodings even if unusual. Use Unknown for missing evidence.\nReturn JSON only with encodings array of objects containing geometry, visualVariable,\ndataLevel and concise evidence. Use only the first word of each listed choice as its JSON value, without examples. Do not copy descriptions.\nEvaluate compatibility of each encoding. Include top-level explanation and overall_result\nPASS if all appropriate, FAIL if any inappropriate, UNKNOWN if insufficient evidence.\nUse exclusively the following allowed combinations. Each encoding must match one row exactly.\nInclude matched_rule_id per encoding or null if none.\nA01 Area Size Ordinal\nA02 Area Size Quantitative\nA03 Area Value Ordinal\nA04 Area Texture Ordinal\nA05 Area ColourHue Nominal\nA06 Area Orientation Nominal\nA07 Area Shape Nominal\nL01 Line Size Ordinal\nL02 Line Size Quantitative\nL03 Line Value Ordinal\nL04 Line Texture Ordinal\nL05 Line ColourHue Nominal\nL06 Line Orientation Nominal\nL07 Line Shape Nominal\nP01 Point Size Ordinal\nP02 Point Size Quantitative\nP03 Point Value Ordinal\nP04 Point Texture Ordinal\nP05 Point ColourHue Nominal\nP06 Point Orientation Nominal\nP07 Point Shape Nominal\nP08 Point Orientation Cyclic", "C": "Inspect only thematic encodings in this map. Ignore decoration and reference features.\nIdentify geometry (Point locations, Line linear features, Area regions), visualVariable\n(Size symbol dimensions, Value lightness, Texture pattern density, ColourHue hue,\nOrientation direction, Shape symbol form), dataLevel (Nominal unordered categories,\nOrdinal ordered categories, Quantitative numerical magnitudes, Cyclic wind directions).\nFor this experiment classify wind direction at point stations as Cyclic, including\ncompass sectors and degree bearings. Wind speed is a separate quantity.\nUse legend and labels to determine data level independently of symbol appearance.\nReport actual encodings even if unusual. Use Unknown for missing evidence.\nReturn JSON only with encodings array of objects containing geometry, visualVariable,\ndataLevel and concise evidence. Use only the first word of each listed choice as its JSON value, without examples. Do not copy descriptions.\nExtract observations only. Do not evaluate suitability or apply design rules."}
+const commonPrompt="Inspect only thematic encodings in this map. Ignore decoration and reference features.\nIdentify geometry (Point locations, Line linear features, Area regions), visualVariable (Size symbol dimensions, Value lightness, Texture pattern density, ColourHue hue, Orientation direction, Shape symbol form), and dataLevel (Nominal unordered categories, Ordinal ordered categories, Quantitative numerical magnitudes). Cyclic data are excluded from this experiment.\nUse legend and labels to determine data level independently of symbol appearance. Report actual encodings even if unusual. Use Unknown for missing evidence. Return JSON only with encodings array of objects containing geometry, visualVariable, dataLevel and concise evidence. Use only the first word of each listed choice as its JSON value, without examples. Do not copy descriptions.\n"
+const prompts={"A": commonPrompt+"Evaluate compatibility of each encoding. Include top-level explanation and overall_result PASS if all appropriate, FAIL if any inappropriate, UNKNOWN if insufficient evidence.", "B": commonPrompt+"Evaluate compatibility of each encoding. Include top-level explanation and overall_result PASS if all appropriate, FAIL if any inappropriate, UNKNOWN if insufficient evidence.\nUse exclusively the following allowed combinations. Each encoding must match one row exactly. Include matched_rule_id per encoding or null if none.\nA01 Area Size Ordinal\nA02 Area Size Quantitative\nA03 Area Value Ordinal\nA04 Area Texture Ordinal\nA05 Area ColourHue Nominal\nA06 Area Orientation Nominal\nA07 Area Shape Nominal\nL01 Line Size Ordinal\nL02 Line Size Quantitative\nL03 Line Value Ordinal\nL04 Line Texture Ordinal\nL05 Line ColourHue Nominal\nL06 Line Orientation Nominal\nL07 Line Shape Nominal\nP01 Point Size Ordinal\nP02 Point Size Quantitative\nP03 Point Value Ordinal\nP04 Point Texture Ordinal\nP05 Point ColourHue Nominal\nP06 Point Orientation Nominal\nP07 Point Shape Nominal", "C": commonPrompt+"Extract observations only. Do not evaluate suitability or apply design rules."}
 const choices=[...document.querySelectorAll('#promptBtns button:not(#copy)')]
 const reader=$('#promptText')
 choices.forEach((b,i)=>b.onclick=()=>{
@@ -67,13 +70,13 @@ $('#gallery').innerHTML=ids.map((id,i)=>{
 const metrics=['Decision accuracy','Triple accuracy','Tokens / call','Seconds / call']
 function draw(n){
  $('#tabs').innerHTML=metrics.map((t,i)=>'<button data-metric="'+i+'" aria-pressed="'+(i===n)+'">'+t+'</button>').join('')
- const values=stats.map(s=>[s.counts.filter(c=>c>=2).length*10,s.triple,s.tokens,s.time][n])
+ const values=stats.map(s=>[s.counts.filter(c=>c>=2).length*12,s.triple,s.tokens,s.time][n])
  const max=n<2?100:Math.max(...values)
  $('#chart').innerHTML=(n===0?'<div class="legend"><i></i>3/3 correct <i></i>2/3 correct <i></i>0–1/3 correct</div>':'')+settings.map((s,i)=>{
  const full=stats[i].counts.filter(c=>c===3).length, total=values[i], part=total/10-full
  const bar=(w,t)=>'<span style="width:'+w+'%">'+t+'</span>'
- return (s.m==='A'?'<h3>'+s.name+'</h3>':'')+'<div class="row"><label>'+['A · VLM','B · Text','C · SHACL'][i%3]+'</label><div class="track">'+(n===0?bar(full*10,full||'')+bar(part*10,part||''):bar(total/max*100,''))+'</div><output>'+total.toFixed(n===2?1:n===3?2:0)+(n<2?'%':n===3?' s':'')+'</output></div>'
- }).join('')+'<p>'+['Numbers inside bars count maps. Each bar spans ten maps.','Two identical complete sets of encodings must match the reference. Extra encodings count as errors.','Mean input plus output tokens across 30 calls, including truncated calls. Lower is better.','Mean elapsed time across 30 calls including local processing. Lower is better.'][n]+'</p>'
+ return (s.m==='A'?'<h3>'+s.name+'</h3>':'')+'<div class="row"><label>'+['A · VLM','B · Text','C · SHACL'][i%3]+'</label><div class="track">'+(n===0?bar(full*12,full||'')+bar(part*12,part||''):bar(total/max*100,''))+'</div><output>'+total.toFixed(n===2?1:n===3?2:0)+(n<2?'%':n===3?' s':'')+'</output></div>'
+ }).join('')+'<p>'+['Numbers inside bars count maps. Each bar spans eight maps.','Two identical complete sets of encodings must match the reference. Extra encodings count as errors.','Mean input plus output tokens across 24 calls. Lower is better.','Mean elapsed time across 24 calls. Lower is better.'][n]+'</p>'
 }
 draw(0)
 $('#matrix').innerHTML='<table><thead><tr><th>Map</th><th colspan="3">Qwen 4</th><th colspan="3">DeepSeek V4.1 Flash</th></tr><tr><th>Truth</th>'+settings.map(s=>'<th>'+s.m+'</th>').join('')+'</tr></thead><tbody>'+ids.map((id,i)=>'<tr><th>'+id+' '+badge(set(id,settings[0])[0].truth)+'</th>'+stats.map((s,k)=>'<td><button class="c'+s.counts[i]+'" data-id="'+id+'" data-k="'+k+'">'+s.counts[i]+'/3</button></td>').join('')+'</tr>').join('')+'</tbody></table>'
@@ -100,4 +103,4 @@ document.addEventListener('click',e=>{
  if(b.dataset.id)inspect(b.dataset.id,Number(b.dataset.k||0))
  if(b.dataset.metric!==undefined)draw(+b.dataset.metric)
 })
-$('#export').href=URL.createObjectURL(new Blob([trialsCSV.replace('model_id','model').replace(/^0,/gm,'Qwen 4,').replace(/^1,/gm,'DeepSeek V4.1 Flash,')],{type:'text/csv'}))
+$('#export').href=URL.createObjectURL(new Blob([filteredCSV.replace('model_id','model').replace(/^0,/gm,'Qwen 4,').replace(/^1,/gm,'DeepSeek V4.1 Flash,')],{type:'text/csv'}))

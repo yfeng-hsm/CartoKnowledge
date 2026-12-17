@@ -10,6 +10,15 @@
 !/model-comparison-data.js
 !/rule-candidates.html
 !/rule-knowledge-graph.html
+!/vh-results.html
+!/vh-results-data.js
+!/vh_evaluate.py
+!/vh_report.py
+!/pic_vh/
+/pic_vh/*
+!/pic_vh/building.png
+!/pic_vh/navigation.png
+!/pic_vh/simple.png
 !/build_rule_graph.py
 !/lit/
 /lit/*

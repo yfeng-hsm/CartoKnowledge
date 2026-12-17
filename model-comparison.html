@@ -18,13 +18,14 @@
     <small>Descriptive Knowledge / Model Comparison · Six Maps</small>
     <h1>Where do their<br><em>judgments differ?</em></h1>
     <p class="lead">Compare Qwen 4 and DeepSeek V4.1 Flash on the same six maps. Each model saw each map three times; the same SHACL rules evaluate both sets of observations.</p>
-    <p class="method">Each row compares the same check item across both models. Different means the majority status or observed value differs; matching checks follow afterward. FLAG is a review signal, not by itself proof of a map defect.</p>
-    <label class="filter-label" for="displayMode">Display</label>
-    <select id="displayMode">
-      <option value="all" selected>Differences first, then matches (default)</option>
-      <option value="differences">Differences only</option>
-      <option value="flags">FLAGs only</option>
-    </select>
+    <p class="method">Each card compares one check item across both models. Open it to inspect all three calls and their evidence. Differences appear first; matching checks stay collapsed until you want to explore them. FLAG is a review signal, not by itself proof of a map defect.</p>
+    <div id="comparisonStats" class="comparison-stats" aria-label="Comparison overview"></div>
+    <div class="filter-bar" role="group" aria-label="Filter check items">
+      <span class="filter-label">Explore</span>
+      <button class="filter-button" type="button" data-mode="all" aria-pressed="true"></button>
+      <button class="filter-button" type="button" data-mode="differences" aria-pressed="false"></button>
+      <button class="filter-button" type="button" data-mode="flags" aria-pressed="false"></button>
+    </div>
     <p id="filterSummary" aria-live="polite"></p>
   </section>
   <div id="maps" aria-live="polite"></div>

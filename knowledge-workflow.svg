@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="700" viewBox="0 0 1440 700" role="img" aria-labelledby="title description">
+  <title id="title">Sources and pathways for cartographic design knowledge</title>
+  <desc id="description">Cartography sources become explicit design knowledge in plain language, JSON, or a knowledge graph. Curated map collections become annotated maps and implicit design knowledge. Explicit knowledge reaches a pre-trained vision-language model through a prompt or retrieval, while annotated maps can be used for fine-tuning. The model supports map generation and assessment.</desc>
+  <defs>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#173047;font-weight:600}
+      .head{font-size:25px}.body{font-size:21px}.small{font-size:19px}
+      .source{fill:#d7eafb;stroke:#3778ad}.knowledge{fill:#f4d0f7;stroke:#a724c7}
+      .method{fill:#fff4d1;stroke:#ca9700}.task{fill:#e2f0dc;stroke:#5a883e}
+      .model{fill:#f9d9df;stroke:#db273b}.neutral{fill:#f6f7f8;stroke:#334653}
+      rect{stroke-width:2;rx:8}path{fill:none;stroke:#37516a;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+      .arrow{marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#37516a" stroke-width="1.5"/></marker>
+  </defs>
+  <rect width="1440" height="700" fill="#fff"/>
+  <!-- Source and explicit knowledge -->
+  <rect class="source" x="48" y="52" width="580" height="62"/>
+  <text class="head" x="338" y="91" text-anchor="middle">Cartography books and other sources</text>
+  <path class="arrow" d="M338 114V145"/>
+  <rect class="neutral" x="105" y="147" width="466" height="58"/>
+  <text class="head" x="338" y="184" text-anchor="middle">Extract and formalize knowledge</text>
+  <path class="arrow" d="M338 205V236"/>
+  <rect class="knowledge" x="48" y="238" width="680" height="174"/>
+  <text class="head" x="388" y="277" text-anchor="middle">Explicit design knowledge</text>
+  <rect class="neutral" x="64" y="306" width="200" height="72"/>
+  <rect class="neutral" x="280" y="306" width="120" height="72"/>
+  <rect class="neutral" x="416" y="306" width="296" height="72"/>
+  <text class="body" x="164" y="350" text-anchor="middle">Plain language</text>
+  <text class="body" x="340" y="350" text-anchor="middle">JSON</text>
+  <text class="body" x="564" y="350" text-anchor="middle">Knowledge graph</text>
+  <!-- Map collection and implicit knowledge -->
+  <rect class="source" x="779" y="52" width="200" height="72"/>
+  <text class="body" x="879" y="82" text-anchor="middle"><tspan x="879">Map</tspan><tspan x="879" dy="27">collections</tspan></text>
+  <path class="arrow" d="M979 88H1008"/>
+  <rect class="neutral" x="1010" y="59" width="130" height="58"/>
+  <text class="body" x="1075" y="96" text-anchor="middle">Curate</text>
+  <path class="arrow" d="M1140 88H1166"/>
+  <rect class="knowledge" x="1168" y="45" width="224" height="183"/>
+  <text class="head" x="1280" y="83" text-anchor="middle"><tspan x="1280">Implicit design</tspan><tspan x="1280" dy="29">knowledge</tspan></text>
+  <rect class="neutral" x="1184" y="145" width="192" height="54"/>
+  <text class="body" x="1280" y="179" text-anchor="middle">Annotated maps</text>
+  <!-- Explicit and implicit pathways -->
+  <path class="arrow" d="M728 290H782"/>
+  <path class="arrow" d="M728 366H782"/>
+  <rect class="method" x="785" y="259" width="317" height="61"/>
+  <text class="body" x="943.5" y="297" text-anchor="middle">Direct system prompt</text>
+  <rect class="method" x="785" y="338" width="144" height="58"/>
+  <text class="body" x="857" y="374" text-anchor="middle">RAG</text>
+  <path class="arrow" d="M943 320V457"/>
+  <path class="arrow" d="M857 396L1060 458"/>
+  <path class="arrow" d="M1280 228V259"/>
+  <rect class="method" x="1172" y="261" width="216" height="96"/>
+  <text class="body" x="1280" y="299" text-anchor="middle"><tspan x="1280">Fine-tune</tspan><tspan x="1280" dy="28">VLM weights</tspan></text>
+  <path class="arrow" d="M1280 357V457"/>
+  <!-- Model and use cases -->
+  <rect class="model" x="943" y="460" width="445" height="86"/>
+  <text class="head" x="1165.5" y="512" text-anchor="middle">Pre-trained VLM</text>
+  <path class="arrow" d="M943 490H750V490H723"/>
+  <path class="arrow" d="M943 520H755V563H723"/>
+  <rect class="task" x="355" y="461" width="365" height="58"/>
+  <rect class="task" x="355" y="534" width="365" height="58"/>
+  <text class="head" x="537.5" y="498" text-anchor="middle">Map generation</text>
+  <text class="head" x="537.5" y="571" text-anchor="middle">Map assessment</text>
+</svg>

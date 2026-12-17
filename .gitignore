@@ -14,9 +14,13 @@
 !/vh-results-data.js
 !/vh-results-v1-data.js
 !/vh-results-v2-data.js
+!/vh-deepseek-data.js
+!/vh-model-comparison.html
 !/vh_evaluate.py
 !/vh_evaluate_v2.py
 !/vh_evaluate_v3.py
+!/vh_evaluate_deepseek.py
+!/vh-order-v3.json
 !/vh_report.py
 !/pic_vh/
 /pic_vh/*

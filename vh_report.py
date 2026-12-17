@@ -32,10 +32,15 @@ data = {
     "script_sha256": manifest["script_sha256"], "trials": trials,
     "summary": {"completed_calls": summary["completed_calls"],
                 "planned_calls": summary["planned_calls"],
-                "usage_total": {key: summary["usage_total"].get(key) for key in ("input_tokens", "output_tokens", "total_tokens")},
+                "usage_total": {"input_tokens": summary["usage_total"].get("input_tokens", summary["usage_total"].get("prompt_tokens")),
+                                "output_tokens": summary["usage_total"].get("output_tokens", summary["usage_total"].get("completion_tokens")),
+                                "total_tokens": summary["usage_total"].get("total_tokens")},
                 "items": summary["items"], "ground_truth": None, "accuracy": None},
 }
-output = ROOT / ("vh-results-data.js" if version == "v3" else "vh-results-" + version + "-data.js")
-variable = "vhData" if version == "v3" else "vh" + version.upper()
+if manifest["model"].startswith("deepseek"):
+    output, variable = ROOT / "vh-deepseek-data.js", "vhDeepSeekData"
+else:
+    output = ROOT / ("vh-results-data.js" if version == "v3" else "vh-results-" + version + "-data.js")
+    variable = "vhData" if version == "v3" else "vh" + version.upper()
 output.write_text("window." + variable + " = " + json.dumps(data, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
 print(output, output.stat().st_size)

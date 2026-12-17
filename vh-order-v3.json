@@ -1,0 +1,46 @@
+{
+  "seed": 115577957108228,
+  "jobs": [
+    {
+      "round": 1,
+      "image": "building.png"
+    },
+    {
+      "round": 1,
+      "image": "navigation.png"
+    },
+    {
+      "round": 1,
+      "image": "simple.png"
+    },
+    {
+      "round": 2,
+      "image": "building.png"
+    },
+    {
+      "round": 2,
+      "image": "simple.png"
+    },
+    {
+      "round": 2,
+      "image": "navigation.png"
+    },
+    {
+      "round": 3,
+      "image": "building.png"
+    },
+    {
+      "round": 3,
+      "image": "simple.png"
+    },
+    {
+      "round": 3,
+      "image": "navigation.png"
+    }
+  ],
+  "image_hashes": {
+    "navigation.png": "afb8ac954cde2ddd889967d5b9c92bc9db5f3f68d81c6801cd58763fe511c659",
+    "simple.png": "d1c24e0c6559663b137ca656f053fc9ee970e2ba1cafb030c65a95007f76f0d3",
+    "building.png": "87c1b5ebd2560fefbb88ef091ff3968dfa1960b706b6f21b40328026900fa01c"
+  }
+}

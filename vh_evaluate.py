@@ -22,6 +22,10 @@ IMAGES = [ROOT / "pic_vh" / name for name in ("navigation.png", "simple.png", "b
 MODEL = "qwen4:latest"
 URL = "https://i3admins-mac-studio.tail0cf5a7.ts.net/api/chat/completions"
 VERSION = "v1"
+MAX_TOKENS = 8192
+KEY_LABEL = "Mac Studio key: "
+INCLUDE_TOOLS = True
+ORDER_FROM = None
 STATUSES = {"PASS", "FAIL", "NA", "UNKNOWN"}
 ITEMS = [
     ("VH-01", "Purpose-aligned emphasis", "The most visually prominent mapped content matches the map's stated or clearly identifiable main subject. FAIL only when a supporting feature dominates while the main subject is subordinate; UNKNOWN if the subject cannot be established."),
@@ -111,25 +115,33 @@ def summarize(run, manifest):
 def main():
     if not all(path.exists() for path in IMAGES):
         raise SystemExit("Missing pic_vh image")
-    run = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "runs" / ("vh_qwen4_" + VERSION + "_" + str(time.time_ns()))
+    run = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "runs" / (MODEL.replace(":", "_") + "_" + VERSION + "_" + str(time.time_ns()))
     if run.exists():
         manifest = json.loads((run / "manifest.json").read_text())
         if manifest["image_hashes"] != {p.name: sha256(p) for p in IMAGES}:
             raise SystemExit("Images changed since the run was created")
+        if manifest["model"] != MODEL or manifest["endpoint"] != URL:
+            raise SystemExit("Run model or endpoint differs from this script")
     else:
         run.mkdir(parents=True)
-        seed = secrets.randbits(48)
-        rng = random.Random(seed)
-        jobs = [{"round": round_no, "image": image.name} for round_no in range(1, 4)
-                for image in rng.sample(IMAGES, len(IMAGES))]
+        if ORDER_FROM:
+            reference = json.loads(Path(ORDER_FROM).read_text())
+            if reference["image_hashes"] != {p.name: sha256(p) for p in IMAGES}:
+                raise SystemExit("Baseline image hashes differ")
+            seed, jobs = reference["seed"], reference["jobs"]
+        else:
+            seed = secrets.randbits(48)
+            rng = random.Random(seed)
+            jobs = [{"round": round_no, "image": image.name} for round_no in range(1, 4)
+                    for image in rng.sample(IMAGES, len(IMAGES))]
         prompt = PROMPT.format(items="\n".join(f"{rid} {name}: {rule}" for rid, name, rule in ITEMS))
-        manifest = {"model": MODEL, "version": VERSION, "endpoint": URL, "temperature": 0, "max_tokens": 8192,
+        manifest = {"model": MODEL, "version": VERSION, "endpoint": URL, "temperature": 0, "max_tokens": MAX_TOKENS,
                     "web_search": False, "rounds": 3, "seed": seed, "jobs": jobs,
                     "image_hashes": {p.name: sha256(p) for p in IMAGES}, "items": ITEMS,
                     "prompt": prompt, "script_sha256": sha256(Path(__file__))}
         write_json(run / "manifest.json", manifest)
     print(run, flush=True)
-    key = getpass.getpass("Mac Studio key: ")
+    key = getpass.getpass(KEY_LABEL)
     context = ssl.create_default_context(cafile=certifi.where())
     for index, job in enumerate(manifest["jobs"]):
         folder = run / str(index)
@@ -138,15 +150,17 @@ def main():
             print(index, job["image"], "already complete", flush=True)
             continue
         image = ROOT / "pic_vh" / job["image"]
-        body = {"model": MODEL, "temperature": 0, "stream": False, "max_tokens": 8192,
-                "features": {"web_search": False}, "tool_ids": [], "tools": [], "tool_choice": "none",
+        body = {"model": MODEL, "temperature": 0, "stream": False, "max_tokens": MAX_TOKENS,
+                "features": {"web_search": False}, "tool_ids": [], "tool_choice": "none",
                 "messages": [{"role": "user", "content": [
                     {"type": "text", "text": manifest["prompt"]},
                     {"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(image.read_bytes()).decode()}},
                 ]}]}
+        if INCLUDE_TOOLS:
+            body["tools"] = []
         write_json(folder / "request_meta.json", {"model": MODEL, "prompt_sha256": hashlib.sha256(manifest["prompt"].encode()).hexdigest(),
                                                    "image": job["image"], "image_sha256": sha256(image), "round": job["round"],
-                                                   "web_search": False, "max_tokens": 8192})
+                                                   "web_search": False, "max_tokens": MAX_TOKENS})
         req = Request(URL, json.dumps(body).encode(), {"Authorization": "Bearer " + key, "Content-Type": "application/json"})
         started = time.time()
         result = {"image": job["image"], "round": job["round"], "model": MODEL, "started_at": started}

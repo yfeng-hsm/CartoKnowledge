@@ -13,6 +13,7 @@
 <main>
 <h1>Can Qwen 4 check visual hierarchy?</h1>
 <p class="lead">Five checkable VH items, three maps, three independent calls per map. Each item receives one judgement; source statements in the <a href="rule-knowledge-graph.html">knowledge graph</a> support the item and are not separate votes.</p>
+<p class="note" style="margin-top:8px"><a href="vh-model-comparison.html">Compare the expanded prompt with DeepSeek V4.1 Flash →</a></p>
 <p class="note" style="margin-top:12px">Prompt version: <a href="?version=v1">v1 · short items</a> · <a href="?version=v2">v2 · support synthesis</a> · <a href="?version=v3">v3 · expanded checks</a> (current)</p>
 <div class="stats" id="stats"></div>
 <section class="panel"><h2>Method and limits</h2><p>Images were presented in a randomized order in each round. Qwen 4 received the same five-item prompt and one image per call. Web search and tools were disabled. PASS, FAIL, NA, and UNKNOWN are kept distinct. Majority vote requires at least two of three matching statuses. There is no independent ground truth for these three images, so this page reports agreement and token use, not accuracy.</p><div id="method" class="muted" style="margin-top:10px"></div></section>

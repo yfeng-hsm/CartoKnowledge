@@ -27,6 +27,9 @@
 !/pic_vh/building.png
 !/pic_vh/navigation.png
 !/pic_vh/simple.png
+!/pic_vh/compare.png
+!/vh_evaluate_four.py
+!/vh_evaluate_deepseek_four.py
 !/build_rule_graph.py
 !/lit/
 /lit/*

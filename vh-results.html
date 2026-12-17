@@ -12,7 +12,7 @@
 <header><a href="index.html">◈ CartoKnowledge</a><span class="eyebrow">Visual hierarchy / three-map pilot</span></header>
 <main>
 <h1>Can Qwen 4 check visual hierarchy?</h1>
-<p class="lead">Five checkable VH items, three maps, three independent calls per map. Each item receives one judgement; source statements in the <a href="rule-knowledge-graph.html">knowledge graph</a> support the item and are not separate votes.</p>
+<p class="lead">Five checkable VH items, four maps, three independent calls per map. Each item receives one judgement; source statements in the <a href="rule-knowledge-graph.html">knowledge graph</a> support the item and are not separate votes.</p>
 <p class="note" style="margin-top:8px"><a href="vh-model-comparison.html">Compare the expanded prompt with DeepSeek V4.1 Flash →</a></p>
 <p class="note" style="margin-top:12px">Prompt version: <a href="?version=v1">v1 · short items</a> · <a href="?version=v2">v2 · support synthesis</a> · <a href="?version=v3">v3 · expanded checks</a> (current)</p>
 <div class="stats" id="stats"></div>
@@ -29,8 +29,8 @@
 <script>
 (()=>{
 const versions={v1:window.vhV1,v2:window.vhV2,v3:window.vhData},selected=new URLSearchParams(location.search).get('version'),version=versions[selected]?selected:'v3',d=versions[version],byId=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),badge=s=>`<span class="badge ${esc(s)}">${esc(s)}</span>`,fmt=n=>typeof n==='number'?(n/1000).toFixed(1)+'k':'—';
-const names={"navigation.png":"Navigation route","simple.png":"Simple line map","building.png":"Labeled locations"};
-const order=['navigation.png','simple.png','building.png'];
+const names={"navigation.png":"Navigation route","simple.png":"Simple line map","building.png":"Labeled locations","compare.png":"Before / after comparison"};
+const order=['navigation.png','simple.png','building.png','compare.png'];
 const corePhrases={'VH-01':'让最重要的主题，成为第一眼最重要的内容。','VH-02':'主题要压过底图；底图不能抢走注意力。','VH-03':'标题、图例和版面元素要引导阅读顺序。','VH-04':'主题标签要比参考标签更突出、更易读。','VH-05':'多余元素不能制造干扰或遮住重要信息。'};
 byId('stats').innerHTML=`<span>${esc(d.model)}</span><span>Prompt ${version}</span><span>${d.summary.completed_calls}/${d.summary.planned_calls} calls</span><span>3 rounds × 3 maps</span><span>5 check items</span><span>${fmt(d.summary.usage_total.total_tokens)} total tokens</span><span>No ground truth</span>`;
 const notes={v1:'The short items produced no FAIL. The labeled-location map split on VH-01 and VH-02; the simple line map remained largely UNKNOWN or NA.',v2:'Explicit basemap cues found the building problem in all three calls, but one call invented a thematic subject in the simple reference map and one flagged the navigation basemap. More FAIL did not automatically mean better evaluation.',v3:'Expanded applicability and figure–ground criteria found the building basemap competition in all three calls. The simple line map was NA for VH-02 in all three; the navigation route was PASS for VH-02 in all three. VH-05 on the simple map still split between NA and PASS over the small panel label.'};

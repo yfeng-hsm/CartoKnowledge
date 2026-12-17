@@ -11,7 +11,7 @@
 <header><a href="index.html">◈ CartoKnowledge</a><span class="eyebrow">Visual hierarchy / model comparison</span></header>
 <main>
 <h1>Qwen 4 vs DeepSeek</h1>
-<p class="lead">The same expanded VH01–VH05 prompt, three image files, SHA-256 hashes, and randomized call order. Each model made three independent calls per image. The models use separate tokenizers, so token counts describe API usage rather than equal text lengths.</p>
+<p class="lead">The same expanded VH01–VH05 prompt, four image files, SHA-256 hashes, and randomized call order. Each model made three independent calls per image. The models use separate tokenizers, so token counts describe API usage rather than equal text lengths.</p>
 <div class="stats" id="stats"></div>
 <section class="panel"><h2>Reading this comparison</h2><p>Majority requires two matching statuses. DeepSeek used a 16,384-token output cap because earlier JGU responses were prone to truncation; Qwen used 8,192. All 18 calls ended normally. Web search and tools were disabled. No independent ground truth is available, so agreement is not accuracy.</p><p style="margin-top:10px">The main difference is <strong>building / VH-02</strong>: Qwen flagged basemap competition in 3/3 rounds; DeepSeek flagged it in 2/3. On the simple map, Qwen marked VH-05 N/A in 2/3 rounds, while DeepSeek counted the small “(a)” panel label as an applicable but unobtrusive ancillary element in 3/3 rounds.</p></section>
 <div id="maps"></div>
@@ -23,7 +23,7 @@
 <script>
 (()=>{
 const q=window.vhData,d=window.vhDeepSeekData,byId=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),badge=s=>`<span class="badge ${esc(s)}">${esc(s)}</span>`,fmt=n=>typeof n==='number'?(n/1000).toFixed(1)+'k':'—';
-const names={"navigation.png":"Navigation route","simple.png":"Simple line map","building.png":"Labeled locations"},order=['navigation.png','simple.png','building.png'];
+const names={"navigation.png":"Navigation route","simple.png":"Simple line map","building.png":"Labeled locations","compare.png":"Before / after comparison"},order=['navigation.png','simple.png','building.png','compare.png'];
 const vote=(model,image,id)=>model.summary.items.find(x=>x.image===image&&x.id===id);
 const usage=(model,image)=>model.trials.filter(t=>t.image===image).reduce((n,t)=>n+(t.usage?.total_tokens||0),0);
 byId('stats').innerHTML=`<span>Qwen 4 · ${fmt(q.summary.usage_total.total_tokens)}</span><span>DeepSeek V4.1 Flash · ${fmt(d.summary.usage_total.total_tokens)}</span><span>9 calls each</span><span>3 maps × 5 check items</span><span>No ground truth</span>`;

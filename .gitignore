@@ -19,6 +19,11 @@
 !/vh_evaluate.py
 !/vh_evaluate_v2.py
 !/vh_evaluate_v3.py
+!/vh_evaluate_v4.py
+!/vh-graph-prompt.js
+!/vh_report_v4.py
+!/vh-v4-qwen-data.js
+!/vh-v4-deepseek-data.js
 !/vh_evaluate_deepseek.py
 !/vh-order-v3.json
 !/vh_report.py
